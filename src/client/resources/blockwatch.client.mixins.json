@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "com.blockwatch.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CameraAccessor",
+		"FeatureRenderDispatcherAccessor",
+		"GameRendererAccessor",
+		"GameRendererMixin",
+		"IntegratedServerMixin",
+		"LevelExtractorAccessor",
+		"LevelExtractorMixin",
+		"LevelRendererAccessor",
+		"LevelRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

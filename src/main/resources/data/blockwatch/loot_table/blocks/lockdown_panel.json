@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "blockwatch:lockdown_panel"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "blockwatch:blocks/lockdown_panel"
+}

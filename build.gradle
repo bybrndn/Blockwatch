@@ -1,0 +1,129 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+repositories {
+	// Mod Menu, optional: Blockwatch adds a settings button to it when it's installed.
+	maven {
+		name = "TerraformersMC"
+		url = "https://maven.terraformersmc.com/releases/"
+		content {
+			includeGroup "com.terraformersmc"
+		}
+	}
+	// Modrinth's maven, only for Sodium and Iris.
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+		filter {
+			includeGroup "maven.modrinth"
+		}
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	runs {
+		// A test server gets its own folder, so it never shares world or config files with the test client in run/.
+		server {
+			runDir "run-server"
+		}
+		// A second player for multiplayer testing (.\gradlew.bat runClient2): its own folder and name, so it doesn't
+		// clash with the first client's settings, worlds or player.
+		client2 {
+			client()
+			name "Client 2"
+			runDir "run-client2"
+			programArgs "--username", "Player2"
+		}
+	}
+
+	mods {
+		"blockwatch" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Mod Menu is optional: Blockwatch's settings button there. Also in the dev game so it can be tried.
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	// Sodium is optional: Blockwatch builds against it but doesn't need it to run.
+	compileOnly "maven.modrinth:sodium:${project.sodium_version}"
+
+	// To test with Sodium or Sodium + Iris in the dev game, add -Ptest_with_sodium=true or -Ptest_with_iris=true to runClient.
+	if (project.findProperty("test_with_sodium") == "true" || project.findProperty("test_with_iris") == "true") {
+		localRuntime "maven.modrinth:sodium:${project.sodium_version}"
+	}
+	if (project.findProperty("test_with_iris") == "true") {
+		localRuntime "maven.modrinth:iris:${project.iris_version}"
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	// Gradle downloads Java 25 for building if your computer doesn't have it (see settings.gradle).
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "minecraft:black_concrete",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "C": "minecraft:comparator",
+    "L": "minecraft:lever"
+  },
+  "pattern": [
+    "GGG",
+    "LRC",
+    "BBB"
+  ],
+  "result": {
+    "id": "blockwatch:camera_console"
+  }
+}

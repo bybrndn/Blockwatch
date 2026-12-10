@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:stone_button",
+    "R": "minecraft:redstone",
+    "Y": "minecraft:yellow_dye"
+  },
+  "pattern": [
+    "YGY",
+    "IBI",
+    "IRI"
+  ],
+  "result": {
+    "id": "blockwatch:lockdown_panel"
+  }
+}

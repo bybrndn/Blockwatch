@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "N": "minecraft:note_block",
+    "R": "minecraft:redstone",
+    "C": "minecraft:comparator",
+    "E": "minecraft:ender_pearl"
+  },
+  "pattern": [
+    "GNG",
+    "RER",
+    "GCG"
+  ],
+  "result": {
+    "id": "blockwatch:alert_module"
+  }
+}

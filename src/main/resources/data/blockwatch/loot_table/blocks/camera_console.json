@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "blockwatch:camera_console"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "blockwatch:camera_console",
+            "state": {
+              "monitor": "true"
+            }
+          },
+          "name": "blockwatch:desk_monitor"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "blockwatch:blocks/camera_console"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "O": "minecraft:obsidian",
+    "R": "minecraft:redstone",
+    "C": "minecraft:comparator",
+    "A": "minecraft:amethyst_shard"
+  },
+  "pattern": [
+    "GAG",
+    "ROR",
+    "GCG"
+  ],
+  "result": {
+    "id": "blockwatch:encryption_module"
+  }
+}

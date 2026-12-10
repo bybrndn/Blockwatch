@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "blockwatch:large_wall_tv",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "blockwatch:large_wall_tv",
+            "state": {
+              "part": "1"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "blockwatch:blocks/large_wall_tv"
+}

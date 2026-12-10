@@ -1,0 +1,1004 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console"
+      }
+    },
+    {
+      "when": {
+        "rotation": "0",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor"
+      }
+    },
+    {
+      "when": {
+        "rotation": "0",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor"
+      }
+    },
+    {
+      "when": {
+        "rotation": "0",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor"
+      }
+    },
+    {
+      "when": {
+        "rotation": "0",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor"
+      }
+    },
+    {
+      "when": {
+        "rotation": "0",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor"
+      }
+    },
+    {
+      "when": {
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_22_5"
+      }
+    },
+    {
+      "when": {
+        "rotation": "1",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5"
+      }
+    },
+    {
+      "when": {
+        "rotation": "1",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5"
+      }
+    },
+    {
+      "when": {
+        "rotation": "1",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5_hinge_east"
+      }
+    },
+    {
+      "when": {
+        "rotation": "1",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5"
+      }
+    },
+    {
+      "when": {
+        "rotation": "1",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5_hinge_west"
+      }
+    },
+    {
+      "when": {
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_45"
+      }
+    },
+    {
+      "when": {
+        "rotation": "2",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45"
+      }
+    },
+    {
+      "when": {
+        "rotation": "2",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_north"
+      }
+    },
+    {
+      "when": {
+        "rotation": "2",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_east"
+      }
+    },
+    {
+      "when": {
+        "rotation": "2",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_south"
+      }
+    },
+    {
+      "when": {
+        "rotation": "2",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_west"
+      }
+    },
+    {
+      "when": {
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_67_5"
+      }
+    },
+    {
+      "when": {
+        "rotation": "3",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5"
+      }
+    },
+    {
+      "when": {
+        "rotation": "3",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5_hinge_north"
+      }
+    },
+    {
+      "when": {
+        "rotation": "3",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5"
+      }
+    },
+    {
+      "when": {
+        "rotation": "3",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5_hinge_south"
+      }
+    },
+    {
+      "when": {
+        "rotation": "3",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5"
+      }
+    },
+    {
+      "when": {
+        "rotation": "4"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "4",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "4",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "4",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "4",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "4",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "5"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_22_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "5",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "5",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "5",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "5",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "5",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "6"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_45",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "6",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "6",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_west",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "6",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_north",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "6",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_east",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "6",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_south",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "7"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_67_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "7",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "7",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "7",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "7",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "7",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "8"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "8",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "8",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "8",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "8",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "8",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "9"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_22_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "9",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "9",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "9",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "9",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "9",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "10"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_45",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "10",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "10",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_south",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "10",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_west",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "10",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_north",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "10",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_east",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "11"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_67_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "11",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "11",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "11",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "11",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "11",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "12"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "12",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "12",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "12",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "12",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "12",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "13"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_22_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "13",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "13",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "13",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "13",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "13",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_22_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "14"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_45",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "14",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "14",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_east",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "14",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_south",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "14",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_west",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "14",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_45_hinge_north",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "15"
+      },
+      "apply": {
+        "model": "blockwatch:block/camera_console_67_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "15",
+        "hinge": "none",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "15",
+        "hinge": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "15",
+        "hinge": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "15",
+        "hinge": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "rotation": "15",
+        "hinge": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+        "y": 270
+      }
+    }
+  ]
+}

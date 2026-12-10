@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "blockwatch:signal_jammer"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "blockwatch:blocks/signal_jammer"
+}

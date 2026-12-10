@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "blockwatch:block/lockdown_panel"
+    },
+    "active=false,facing=east": {
+      "model": "blockwatch:block/lockdown_panel",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "blockwatch:block/lockdown_panel",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "blockwatch:block/lockdown_panel",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "blockwatch:block/lockdown_panel"
+    },
+    "active=true,facing=east": {
+      "model": "blockwatch:block/lockdown_panel",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "blockwatch:block/lockdown_panel",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "blockwatch:block/lockdown_panel",
+      "y": 270
+    }
+  }
+}

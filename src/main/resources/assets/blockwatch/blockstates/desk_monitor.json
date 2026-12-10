@@ -1,0 +1,604 @@
+{
+  "variants": {
+    "hinge=none,lit=false,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=none,lit=true,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=north,lit=false,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=north,lit=true,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=east,lit=false,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=east,lit=true,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=south,lit=false,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=south,lit=true,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=west,lit=false,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=west,lit=true,rotation=0": {
+      "model": "blockwatch:block/desk_monitor"
+    },
+    "hinge=none,lit=false,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5"
+    },
+    "hinge=none,lit=true,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5"
+    },
+    "hinge=north,lit=false,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5"
+    },
+    "hinge=north,lit=true,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5"
+    },
+    "hinge=east,lit=false,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_east"
+    },
+    "hinge=east,lit=true,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_east"
+    },
+    "hinge=south,lit=false,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5"
+    },
+    "hinge=south,lit=true,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5"
+    },
+    "hinge=west,lit=false,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_west"
+    },
+    "hinge=west,lit=true,rotation=1": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_west"
+    },
+    "hinge=none,lit=false,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45"
+    },
+    "hinge=none,lit=true,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45"
+    },
+    "hinge=north,lit=false,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_north"
+    },
+    "hinge=north,lit=true,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_north"
+    },
+    "hinge=east,lit=false,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_east"
+    },
+    "hinge=east,lit=true,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_east"
+    },
+    "hinge=south,lit=false,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_south"
+    },
+    "hinge=south,lit=true,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_south"
+    },
+    "hinge=west,lit=false,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_west"
+    },
+    "hinge=west,lit=true,rotation=2": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_west"
+    },
+    "hinge=none,lit=false,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5"
+    },
+    "hinge=none,lit=true,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5"
+    },
+    "hinge=north,lit=false,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_north"
+    },
+    "hinge=north,lit=true,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_north"
+    },
+    "hinge=east,lit=false,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5"
+    },
+    "hinge=east,lit=true,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5"
+    },
+    "hinge=south,lit=false,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_south"
+    },
+    "hinge=south,lit=true,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_south"
+    },
+    "hinge=west,lit=false,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5"
+    },
+    "hinge=west,lit=true,rotation=3": {
+      "model": "blockwatch:block/desk_monitor_67_5"
+    },
+    "hinge=none,lit=false,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=none,lit=true,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=north,lit=false,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=north,lit=true,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=east,lit=false,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=east,lit=true,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=south,lit=false,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=south,lit=true,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=west,lit=false,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=west,lit=true,rotation=4": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 90
+    },
+    "hinge=none,lit=false,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 90
+    },
+    "hinge=none,lit=true,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 90
+    },
+    "hinge=north,lit=false,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+      "y": 90
+    },
+    "hinge=north,lit=true,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+      "y": 90
+    },
+    "hinge=east,lit=false,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 90
+    },
+    "hinge=east,lit=true,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 90
+    },
+    "hinge=south,lit=false,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+      "y": 90
+    },
+    "hinge=south,lit=true,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+      "y": 90
+    },
+    "hinge=west,lit=false,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 90
+    },
+    "hinge=west,lit=true,rotation=5": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 90
+    },
+    "hinge=none,lit=false,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45",
+      "y": 90
+    },
+    "hinge=none,lit=true,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45",
+      "y": 90
+    },
+    "hinge=north,lit=false,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_west",
+      "y": 90
+    },
+    "hinge=north,lit=true,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_west",
+      "y": 90
+    },
+    "hinge=east,lit=false,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_north",
+      "y": 90
+    },
+    "hinge=east,lit=true,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_north",
+      "y": 90
+    },
+    "hinge=south,lit=false,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_east",
+      "y": 90
+    },
+    "hinge=south,lit=true,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_east",
+      "y": 90
+    },
+    "hinge=west,lit=false,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_south",
+      "y": 90
+    },
+    "hinge=west,lit=true,rotation=6": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_south",
+      "y": 90
+    },
+    "hinge=none,lit=false,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 90
+    },
+    "hinge=none,lit=true,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 90
+    },
+    "hinge=north,lit=false,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 90
+    },
+    "hinge=north,lit=true,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 90
+    },
+    "hinge=east,lit=false,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+      "y": 90
+    },
+    "hinge=east,lit=true,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+      "y": 90
+    },
+    "hinge=south,lit=false,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 90
+    },
+    "hinge=south,lit=true,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 90
+    },
+    "hinge=west,lit=false,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+      "y": 90
+    },
+    "hinge=west,lit=true,rotation=7": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+      "y": 90
+    },
+    "hinge=none,lit=false,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=none,lit=true,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=north,lit=false,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=north,lit=true,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=east,lit=false,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=east,lit=true,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=south,lit=false,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=south,lit=true,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=west,lit=false,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=west,lit=true,rotation=8": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 180
+    },
+    "hinge=none,lit=false,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 180
+    },
+    "hinge=none,lit=true,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 180
+    },
+    "hinge=north,lit=false,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 180
+    },
+    "hinge=north,lit=true,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 180
+    },
+    "hinge=east,lit=false,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+      "y": 180
+    },
+    "hinge=east,lit=true,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+      "y": 180
+    },
+    "hinge=south,lit=false,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 180
+    },
+    "hinge=south,lit=true,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 180
+    },
+    "hinge=west,lit=false,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+      "y": 180
+    },
+    "hinge=west,lit=true,rotation=9": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+      "y": 180
+    },
+    "hinge=none,lit=false,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45",
+      "y": 180
+    },
+    "hinge=none,lit=true,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45",
+      "y": 180
+    },
+    "hinge=north,lit=false,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_south",
+      "y": 180
+    },
+    "hinge=north,lit=true,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_south",
+      "y": 180
+    },
+    "hinge=east,lit=false,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_west",
+      "y": 180
+    },
+    "hinge=east,lit=true,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_west",
+      "y": 180
+    },
+    "hinge=south,lit=false,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_north",
+      "y": 180
+    },
+    "hinge=south,lit=true,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_north",
+      "y": 180
+    },
+    "hinge=west,lit=false,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_east",
+      "y": 180
+    },
+    "hinge=west,lit=true,rotation=10": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_east",
+      "y": 180
+    },
+    "hinge=none,lit=false,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 180
+    },
+    "hinge=none,lit=true,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 180
+    },
+    "hinge=north,lit=false,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+      "y": 180
+    },
+    "hinge=north,lit=true,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+      "y": 180
+    },
+    "hinge=east,lit=false,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 180
+    },
+    "hinge=east,lit=true,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 180
+    },
+    "hinge=south,lit=false,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+      "y": 180
+    },
+    "hinge=south,lit=true,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+      "y": 180
+    },
+    "hinge=west,lit=false,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 180
+    },
+    "hinge=west,lit=true,rotation=11": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 180
+    },
+    "hinge=none,lit=false,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=none,lit=true,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=north,lit=false,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=north,lit=true,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=east,lit=false,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=east,lit=true,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=south,lit=false,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=south,lit=true,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=west,lit=false,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=west,lit=true,rotation=12": {
+      "model": "blockwatch:block/desk_monitor",
+      "y": 270
+    },
+    "hinge=none,lit=false,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 270
+    },
+    "hinge=none,lit=true,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 270
+    },
+    "hinge=north,lit=false,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+      "y": 270
+    },
+    "hinge=north,lit=true,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_east",
+      "y": 270
+    },
+    "hinge=east,lit=false,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 270
+    },
+    "hinge=east,lit=true,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 270
+    },
+    "hinge=south,lit=false,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+      "y": 270
+    },
+    "hinge=south,lit=true,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5_hinge_west",
+      "y": 270
+    },
+    "hinge=west,lit=false,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 270
+    },
+    "hinge=west,lit=true,rotation=13": {
+      "model": "blockwatch:block/desk_monitor_22_5",
+      "y": 270
+    },
+    "hinge=none,lit=false,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45",
+      "y": 270
+    },
+    "hinge=none,lit=true,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45",
+      "y": 270
+    },
+    "hinge=north,lit=false,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_east",
+      "y": 270
+    },
+    "hinge=north,lit=true,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_east",
+      "y": 270
+    },
+    "hinge=east,lit=false,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_south",
+      "y": 270
+    },
+    "hinge=east,lit=true,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_south",
+      "y": 270
+    },
+    "hinge=south,lit=false,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_west",
+      "y": 270
+    },
+    "hinge=south,lit=true,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_west",
+      "y": 270
+    },
+    "hinge=west,lit=false,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_north",
+      "y": 270
+    },
+    "hinge=west,lit=true,rotation=14": {
+      "model": "blockwatch:block/desk_monitor_45_hinge_north",
+      "y": 270
+    },
+    "hinge=none,lit=false,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 270
+    },
+    "hinge=none,lit=true,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 270
+    },
+    "hinge=north,lit=false,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 270
+    },
+    "hinge=north,lit=true,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 270
+    },
+    "hinge=east,lit=false,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+      "y": 270
+    },
+    "hinge=east,lit=true,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_south",
+      "y": 270
+    },
+    "hinge=south,lit=false,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 270
+    },
+    "hinge=south,lit=true,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5",
+      "y": 270
+    },
+    "hinge=west,lit=false,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+      "y": 270
+    },
+    "hinge=west,lit=true,rotation=15": {
+      "model": "blockwatch:block/desk_monitor_67_5_hinge_north",
+      "y": 270
+    }
+  }
+}

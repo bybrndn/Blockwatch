@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "A": "minecraft:amethyst_shard",
+    "R": "minecraft:redstone",
+    "C": "minecraft:clock",
+    "Q": "minecraft:repeater"
+  },
+  "pattern": [
+    "GAG",
+    "RCR",
+    "GQG"
+  ],
+  "result": {
+    "id": "blockwatch:playback_module"
+  }
+}

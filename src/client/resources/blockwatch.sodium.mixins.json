@@ -1,0 +1,14 @@
+{
+	"required": false,
+	"package": "com.blockwatch.client.mixin.sodium",
+	"plugin": "com.blockwatch.client.mixin.sodium.SodiumMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"RenderSectionManagerAccessor",
+		"SodiumWorldRendererAccessor",
+		"UniformBufferManagerAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

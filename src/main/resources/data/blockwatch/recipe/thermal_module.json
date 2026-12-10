@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "M": "minecraft:magma_cream",
+    "R": "minecraft:redstone",
+    "C": "minecraft:comparator",
+    "B": "minecraft:blaze_powder"
+  },
+  "pattern": [
+    "GMG",
+    "RBR",
+    "GCG"
+  ],
+  "result": {
+    "id": "blockwatch:thermal_module"
+  }
+}

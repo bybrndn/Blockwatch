@@ -1,0 +1,57 @@
+# gradle
+
+.gradle/
+build/
+out/
+classes/
+
+# eclipse
+
+*.launch
+
+# idea
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# Test game folder created by gradlew runClient
+run/
+
+# Blockwatch: second test game, test server, old files waiting to be deleted, built jars (they go on Modrinth)
+run-client2/
+run-server/
+_to_delete/
+dist/
+
+# Kept on this PC only: working notes, page text, promo images, generator scripts
+docs/HANDOFF.md
+docs/DEVELOPMENT.md
+docs/modrinth-description.md
+docs/logo.png
+modrinth assets/
+tools/

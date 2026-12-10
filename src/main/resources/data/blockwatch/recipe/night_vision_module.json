@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "E": "minecraft:glow_ink_sac",
+    "R": "minecraft:redstone",
+    "C": "minecraft:comparator",
+    "P": "minecraft:golden_carrot"
+  },
+  "pattern": [
+    "GEG",
+    "RPR",
+    "GCG"
+  ],
+  "result": {
+    "id": "blockwatch:night_vision_module"
+  }
+}

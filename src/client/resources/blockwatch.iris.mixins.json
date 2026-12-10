@@ -1,0 +1,13 @@
+{
+	"required": false,
+	"package": "com.blockwatch.client.mixin.iris",
+	"plugin": "com.blockwatch.client.mixin.iris.IrisMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"IrisHandRendererMixin",
+		"IrisShadowMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

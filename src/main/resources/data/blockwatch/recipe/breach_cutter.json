@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "minecraft:flint_and_steel",
+    "B": "minecraft:blaze_rod",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "  F",
+    " BR",
+    "I  "
+  ],
+  "result": {
+    "id": "blockwatch:breach_cutter"
+  }
+}

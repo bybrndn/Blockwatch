@@ -1,0 +1,305 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "blockwatch:block/jammer_body",
+    "body": "blockwatch:block/jammer_body",
+    "deck": "blockwatch:block/jammer_deck",
+    "bezel": "blockwatch:block/jammer_bezel",
+    "screen": "blockwatch:block/jammer_screen",
+    "back": "blockwatch:block/jammer_lid_back",
+    "antenna": "blockwatch:block/jammer_antenna"
+  },
+  "elements": [
+    {
+      "from": [
+        1.5,
+        0,
+        2
+      ],
+      "to": [
+        14.5,
+        0.75,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            13,
+            10
+          ],
+          "texture": "#deck"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            13,
+            16
+          ],
+          "texture": "#body"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            13,
+            0.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            13,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            10,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            10,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        0.4,
+        11.75
+      ],
+      "to": [
+        13.5,
+        1,
+        12.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            5,
+            11,
+            5.5
+          ],
+          "texture": "#body"
+        },
+        "north": {
+          "uv": [
+            0,
+            5,
+            11,
+            5.6
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0,
+            5,
+            11,
+            5.6
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0,
+            5,
+            0.5,
+            5.6
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0,
+            5,
+            0.5,
+            5.6
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        0.1,
+        9
+      ],
+      "to": [
+        15.4,
+        0.7,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            6,
+            2.9,
+            7.5
+          ],
+          "texture": "#body"
+        },
+        "north": {
+          "uv": [
+            2,
+            6,
+            2.9,
+            6.6
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            2.9,
+            6.6
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            3.5,
+            6.6
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        14.85,
+        0.7,
+        9.55
+      ],
+      "to": [
+        15.15,
+        6.5,
+        9.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.25,
+            4,
+            0.75,
+            10.75
+          ],
+          "texture": "#antenna"
+        },
+        "south": {
+          "uv": [
+            0.25,
+            4,
+            0.75,
+            10.75
+          ],
+          "texture": "#antenna"
+        },
+        "east": {
+          "uv": [
+            0.25,
+            4,
+            0.75,
+            10.75
+          ],
+          "texture": "#antenna"
+        },
+        "west": {
+          "uv": [
+            0.25,
+            4,
+            0.75,
+            10.75
+          ],
+          "texture": "#antenna"
+        }
+      }
+    },
+    {
+      "from": [
+        14.7,
+        6.5,
+        9.4
+      ],
+      "to": [
+        15.3,
+        7.1,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#antenna",
+          "light_emission": 13
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#antenna",
+          "light_emission": 13
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#antenna",
+          "light_emission": 13
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#antenna",
+          "light_emission": 13
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#antenna",
+          "light_emission": 13
+        }
+      }
+    }
+  ]
+}

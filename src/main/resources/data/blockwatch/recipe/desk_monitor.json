@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "minecraft:black_concrete",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "BGB",
+    "BRB",
+    " I "
+  ],
+  "result": {
+    "id": "blockwatch:desk_monitor"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "facing=north,lit=false,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,part=1": {
+      "model": "blockwatch:block/wall_tv"
+    },
+    "facing=north,lit=true,part=1": {
+      "model": "blockwatch:block/wall_tv"
+    },
+    "facing=north,lit=false,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,part=1": {
+      "model": "blockwatch:block/wall_tv",
+      "y": 90
+    },
+    "facing=east,lit=true,part=1": {
+      "model": "blockwatch:block/wall_tv",
+      "y": 90
+    },
+    "facing=east,lit=false,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,part=1": {
+      "model": "blockwatch:block/wall_tv",
+      "y": 180
+    },
+    "facing=south,lit=true,part=1": {
+      "model": "blockwatch:block/wall_tv",
+      "y": 180
+    },
+    "facing=south,lit=false,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,part=1": {
+      "model": "blockwatch:block/wall_tv",
+      "y": 270
+    },
+    "facing=west,lit=true,part=1": {
+      "model": "blockwatch:block/wall_tv",
+      "y": 270
+    },
+    "facing=west,lit=false,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    }
+  }
+}

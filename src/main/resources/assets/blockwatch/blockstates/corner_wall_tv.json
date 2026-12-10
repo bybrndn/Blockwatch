@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "blockwatch:block/wall_tv_extension"
+      }
+    }
+  ]
+}

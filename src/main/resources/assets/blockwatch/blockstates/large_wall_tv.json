@@ -1,0 +1,454 @@
+{
+  "variants": {
+    "facing=north,lit=false,mount=standard,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=standard,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=flush,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=flush,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=tilted,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=tilted,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=standard,part=1": {
+      "model": "blockwatch:block/large_wall_tv"
+    },
+    "facing=north,lit=true,mount=standard,part=1": {
+      "model": "blockwatch:block/large_wall_tv"
+    },
+    "facing=north,lit=false,mount=flush,part=1": {
+      "model": "blockwatch:block/large_wall_tv_flush"
+    },
+    "facing=north,lit=true,mount=flush,part=1": {
+      "model": "blockwatch:block/large_wall_tv_flush"
+    },
+    "facing=north,lit=false,mount=tilted,part=1": {
+      "model": "blockwatch:block/large_wall_tv_tilted"
+    },
+    "facing=north,lit=true,mount=tilted,part=1": {
+      "model": "blockwatch:block/large_wall_tv_tilted"
+    },
+    "facing=north,lit=false,mount=standard,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=standard,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=flush,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=flush,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=tilted,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=tilted,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=standard,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=standard,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=flush,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=flush,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=tilted,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=tilted,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=standard,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=standard,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=flush,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=flush,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=tilted,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=tilted,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=standard,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=standard,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=flush,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=flush,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=false,mount=tilted,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=north,lit=true,mount=tilted,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=standard,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=standard,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=flush,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=flush,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=tilted,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=tilted,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=standard,part=1": {
+      "model": "blockwatch:block/large_wall_tv",
+      "y": 90
+    },
+    "facing=east,lit=true,mount=standard,part=1": {
+      "model": "blockwatch:block/large_wall_tv",
+      "y": 90
+    },
+    "facing=east,lit=false,mount=flush,part=1": {
+      "model": "blockwatch:block/large_wall_tv_flush",
+      "y": 90
+    },
+    "facing=east,lit=true,mount=flush,part=1": {
+      "model": "blockwatch:block/large_wall_tv_flush",
+      "y": 90
+    },
+    "facing=east,lit=false,mount=tilted,part=1": {
+      "model": "blockwatch:block/large_wall_tv_tilted",
+      "y": 90
+    },
+    "facing=east,lit=true,mount=tilted,part=1": {
+      "model": "blockwatch:block/large_wall_tv_tilted",
+      "y": 90
+    },
+    "facing=east,lit=false,mount=standard,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=standard,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=flush,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=flush,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=tilted,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=tilted,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=standard,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=standard,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=flush,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=flush,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=tilted,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=tilted,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=standard,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=standard,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=flush,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=flush,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=tilted,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=tilted,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=standard,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=standard,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=flush,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=flush,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=false,mount=tilted,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=east,lit=true,mount=tilted,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=standard,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=standard,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=flush,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=flush,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=tilted,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=tilted,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=standard,part=1": {
+      "model": "blockwatch:block/large_wall_tv",
+      "y": 180
+    },
+    "facing=south,lit=true,mount=standard,part=1": {
+      "model": "blockwatch:block/large_wall_tv",
+      "y": 180
+    },
+    "facing=south,lit=false,mount=flush,part=1": {
+      "model": "blockwatch:block/large_wall_tv_flush",
+      "y": 180
+    },
+    "facing=south,lit=true,mount=flush,part=1": {
+      "model": "blockwatch:block/large_wall_tv_flush",
+      "y": 180
+    },
+    "facing=south,lit=false,mount=tilted,part=1": {
+      "model": "blockwatch:block/large_wall_tv_tilted",
+      "y": 180
+    },
+    "facing=south,lit=true,mount=tilted,part=1": {
+      "model": "blockwatch:block/large_wall_tv_tilted",
+      "y": 180
+    },
+    "facing=south,lit=false,mount=standard,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=standard,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=flush,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=flush,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=tilted,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=tilted,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=standard,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=standard,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=flush,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=flush,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=tilted,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=tilted,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=standard,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=standard,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=flush,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=flush,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=tilted,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=tilted,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=standard,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=standard,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=flush,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=flush,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=false,mount=tilted,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=south,lit=true,mount=tilted,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=standard,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=standard,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=flush,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=flush,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=tilted,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=tilted,part=0": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=standard,part=1": {
+      "model": "blockwatch:block/large_wall_tv",
+      "y": 270
+    },
+    "facing=west,lit=true,mount=standard,part=1": {
+      "model": "blockwatch:block/large_wall_tv",
+      "y": 270
+    },
+    "facing=west,lit=false,mount=flush,part=1": {
+      "model": "blockwatch:block/large_wall_tv_flush",
+      "y": 270
+    },
+    "facing=west,lit=true,mount=flush,part=1": {
+      "model": "blockwatch:block/large_wall_tv_flush",
+      "y": 270
+    },
+    "facing=west,lit=false,mount=tilted,part=1": {
+      "model": "blockwatch:block/large_wall_tv_tilted",
+      "y": 270
+    },
+    "facing=west,lit=true,mount=tilted,part=1": {
+      "model": "blockwatch:block/large_wall_tv_tilted",
+      "y": 270
+    },
+    "facing=west,lit=false,mount=standard,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=standard,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=flush,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=flush,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=tilted,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=tilted,part=2": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=standard,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=standard,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=flush,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=flush,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=tilted,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=tilted,part=3": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=standard,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=standard,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=flush,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=flush,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=tilted,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=tilted,part=4": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=standard,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=standard,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=flush,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=flush,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=false,mount=tilted,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    },
+    "facing=west,lit=true,mount=tilted,part=5": {
+      "model": "blockwatch:block/wall_tv_extension"
+    }
+  }
+}

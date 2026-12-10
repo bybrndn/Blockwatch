@@ -1,0 +1,49 @@
+{
+	"schemaVersion": 1,
+	"id": "blockwatch",
+	"version": "${version}",
+	"name": "Blockwatch",
+	"description": "Security cameras with live feeds on monitors and wall TVs, a camera console with modules, blast shields and lockdown panels, signal jammers, breach cutters and access cards.",
+	"authors": [
+		"bybrndn"
+	],
+	"license": "MIT",
+	"icon": "assets/blockwatch/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.blockwatch.Blockwatch"
+		],
+		"client": [
+			"com.blockwatch.client.BlockwatchClient"
+		],
+		"modmenu": [
+			"com.blockwatch.client.compat.ModMenuIntegration"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"mixins": [
+		"blockwatch.mixins.json",
+		{
+			"config": "blockwatch.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "blockwatch.sodium.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "blockwatch.iris.mixins.json",
+			"environment": "client"
+		}
+	],
+	"suggests": {
+		"sodium": ">=0.9.3",
+		"modmenu": "*"
+	}
+}

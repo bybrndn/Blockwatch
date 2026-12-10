@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "minecraft:black_concrete",
+    "G": "minecraft:glass_pane",
+    "T": "blockwatch:wall_tv"
+  },
+  "pattern": [
+    "BGB",
+    "GTG",
+    "BGB"
+  ],
+  "result": {
+    "id": "blockwatch:large_wall_tv"
+  }
+}

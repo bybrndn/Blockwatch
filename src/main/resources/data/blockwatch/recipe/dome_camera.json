@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:black_stained_glass",
+    "I": "minecraft:iron_ingot",
+    "O": "minecraft:observer"
+  },
+  "pattern": [
+    " G ",
+    "IOI"
+  ],
+  "result": {
+    "id": "blockwatch:dome_camera"
+  }
+}

@@ -122,8 +122,11 @@ public final class FeedManager {
 		if (minecraft.level == null || this.failed || this.pausedForShaders) {
 			this.requests.clear();
 			this.viewRequested = false;
+			com.blockwatch.client.compat.EntityCullingCompat.feedsRunning(false);
 			return;
 		}
+		// While any feed runs, mobs the player can't see keep moving and animating (they may be on a screen).
+		com.blockwatch.client.compat.EntityCullingCompat.feedsRunning(!this.requests.isEmpty() || this.viewRequested);
 
 		BlockwatchConfig config = BlockwatchConfig.get();
 		PlaybackRecorder.requestFeeds();

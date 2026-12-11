@@ -16,23 +16,24 @@
 - **Live feeds**: a real view from the camera, updating live on any screen that shows it.
 - **Desk Monitor, Wall TV and Large Wall TV**: large TVs can split into four quarters, and corner TVs hang diagonally across a corner.
 - **Security Linker**: link cameras to screens and consoles. It can select several cameras at once.
-- **Motion alarms**: cameras can detect players, hostile mobs or anything that moves, give off a redstone signal and flash a warning on screen.
+- **Motion alarms**: cameras can detect players, hostile mobs or anything that moves, give off a redstone signal and flash a warning on screen. Set what each camera reacts to from a Camera Console.
 
 ## Camera Console
 
 A touchscreen desk console for up to 8 cameras:
-- Switch between **split**, **full-screen** and **grid** layouts.
+- A **camera panel** for the selected camera: its modules, motion alarm, controls, and who owns the console.
+- Switch between **split** (main view plus a strip of live thumbnails), **full-screen** and **grid** layouts.
 - Steer and zoom cameras live, or set them **scanning** back and forth.
 - With the Tracking Module, cameras **lock on** to whatever they see.
 
-**Modules**: put two in a console to give all of its cameras new abilities.
+**Modules**: put two in a console. Tracking, Night Vision, Thermal and Alert are switched on per camera; Playback and Encryption cover every camera on the console.
 
 | Module | What it does |
 |---|---|
 | Tracking | Tracking boxes and lock-on |
 | Night Vision | See in the dark |
 | Playback | Rewind the last 60 seconds |
-| Thermal | Heat shapes show through walls |
+| Thermal | Mobs and players glow in their exact shape through walls |
 | Alert | Pings you when motion starts, wherever you are |
 | Encryption | Its cameras can't be jammed |
 
@@ -84,12 +85,15 @@ Open the settings from **Mod Menu**, with `/blockwatch`, or with a key you set i
 - **Optional:** Mod Menu, for the settings button.
 - **Sodium:** supported.
 - **Iris:** camera feeds pause while a shader pack is on. You can choose to run shaders in feeds too, but it's heavy.
+- **Also tested with:** Immersive VFX, Rustling Leaves, Entity Culling, Swinging Lanterns and LambDynamicLights.
 - **Multiplayer:** install it on both the server and every player's game.
 
 ## Good to know
 
 - A camera only has a picture while it's within your own render distance.
 - Each camera is one feed, however many screens show it. If you run more cameras than the live-feed limit, the extra screens keep their last picture until a slot frees up.
+- Camera feeds don't show particles. With Immersive VFX they also skip its sky, particles and grass effects, and with Rustling Leaves they show leaves on the ground but not falling ones.
+- A light you're holding (LambDynamicLights) lights up the world around you, so cameras that can see near you will see it too.
 
 ---
 

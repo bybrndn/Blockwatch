@@ -2,7 +2,7 @@
 
 # Blockwatch
 
-**Security cameras that actually show what they see.** Put up cameras, watch their live feeds on monitors and wall TVs, run your base from a camera console, and seal it in a lockdown behind armoured blast shields. Then there's the other side: jam their cameras and cut through their shields.
+**Security cameras in Minecraft.** Put up cameras, watch their live feeds on monitors and wall TVs, run your base from a camera console, and seal it in a lockdown behind armoured blast shields. Then there's the other side: jam their cameras and cut through their shields.
 
 > Blockwatch is in **beta**. Expect the odd rough edge, and please report anything that breaks in [Issues](../../issues).
 

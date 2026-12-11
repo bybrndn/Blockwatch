@@ -15,6 +15,8 @@ import org.jspecify.annotations.Nullable;
 public class FeedCamera extends Camera {
 	public static final float NEAR_PLANE = 0.05F;
 	private long lastProbeTick = Long.MIN_VALUE;
+	/** The cull frustum's combined matrix (projection times view rotation), for mods that cull from a matrix. */
+	private final Matrix4f cullMatrix = new Matrix4f();
 
 	public void setup(ClientLevel level, Entity viewer, Vec3 position, float yaw, float pitch, float fov, int width, int height, float depthFar) {
 		this.setLevel(level);
@@ -33,6 +35,7 @@ public class FeedCamera extends Camera {
 		Matrix4f view = this.getViewRotationMatrix(new Matrix4f());
 		Matrix4f cullProjection = new Matrix4f()
 			.perspective(fov * Mth.DEG_TO_RAD, (float) width / (float) height, NEAR_PLANE, depthFar, RenderSystem.getDevice().getDeviceInfo().isZZeroToOne());
+		this.cullMatrix.set(cullProjection).mul(view);
 		Frustum frustum = new Frustum(view, cullProjection);
 		frustum.prepare(position.x, position.y, position.z);
 		access.blockwatch$setCullFrustum(frustum);
@@ -43,6 +46,10 @@ public class FeedCamera extends Camera {
 			this.attributeProbe().tick(level, position);
 			this.lastProbeTick = gameTime;
 		}
+	}
+
+	public Matrix4f getCullMatrix() {
+		return this.cullMatrix;
 	}
 
 	/**

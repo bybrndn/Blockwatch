@@ -1,0 +1,15 @@
+{
+	"required": false,
+	"package": "com.blockwatch.client.mixin.compat",
+	"plugin": "com.blockwatch.client.mixin.compat.CompatMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ImmersiveVfxFeedMixin",
+		"ImmersiveVfxHeldLightMixin",
+		"RustlingLeavesFeedMixin",
+		"SwingingLanternsFeedMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

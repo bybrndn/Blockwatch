@@ -48,15 +48,25 @@ public final class SodiumCompat {
 	private static @Nullable FogParameters savedFog;
 	private static @Nullable Matrix4f activeProjection;
 	private static @Nullable ChunkRenderMatrices savedMatrices;
+	/** Sodium's memory of the player's camera, which its terrain setup overwrites with the feed camera. */
+	private static org.joml.@Nullable Vector3d savedCameraPos;
+	private static double savedCameraPitch;
+	private static double savedCameraYaw;
+	private static @Nullable Matrix4f savedCullMatrix;
 
 	private SodiumCompat() {
+	}
+
+	/** True while a feed is drawing through Sodium (between {@link #begin} and {@link #end}). */
+	public static boolean isActive() {
+		return active;
 	}
 
 	/**
 	 * Prepares Sodium to draw the world from a feed camera. Returns false if Sodium has no world loaded yet.
 	 * Throws if this Sodium version is one Blockwatch can't work with, which switches feeds off with a log message.
 	 */
-	public static boolean begin(Frustum frustum, int chunks, FogRenderer fog, Matrix4fc projection) {
+	public static boolean begin(Frustum frustum, Matrix4fc cullMatrix, int chunks, FogRenderer fog, Matrix4fc projection) {
 		SodiumWorldRenderer renderer = SodiumWorldRenderer.instanceNullable();
 		if (renderer == null) {
 			return false;
@@ -95,6 +105,19 @@ public final class SodiumCompat {
 		rendererAccess.blockwatch$setUseEntityCulling(false);
 
 		savedFog = rendererAccess.blockwatch$getLastFogParameters();
+		// Sodium's terrain setup still runs for the feed and records the feed camera as "where the camera was". Left
+		// like that, Sodium thinks the player's camera jumped every frame and redoes its visibility work for the
+		// player each frame. Keep the player's values and put them back in end().
+		org.joml.Vector3d lastPos = rendererAccess.blockwatch$getLastCameraPos();
+		savedCameraPos = lastPos == null ? null : new org.joml.Vector3d(lastPos);
+		savedCameraPitch = rendererAccess.blockwatch$getLastCameraPitch();
+		savedCameraYaw = rendererAccess.blockwatch$getLastCameraYaw();
+		Matrix4f lastCull = rendererAccess.blockwatch$getCullMatrix();
+		savedCullMatrix = lastCull == null ? null : new Matrix4f(lastCull);
+		// Sodium only updates its cull matrix in its own terrain setup, which a feed skips (the feed's frustum is
+		// "captured"). Immersive VFX (with its shadows on) trims Sodium's chunk list to that matrix before drawing,
+		// so feeds lost every chunk outside the player's view. Give it the feed camera's matrix for the feed.
+		rendererAccess.blockwatch$setCullMatrix(new Matrix4f(cullMatrix));
 		rendererAccess.blockwatch$setLastFogParameters(((FogStorage) fog).sodium$getFogParameters());
 
 		Matrix4fc stored = ((GameRendererStorage) Minecraft.getInstance().gameRenderer).sodium$getProjectionMatrix();
@@ -116,6 +139,7 @@ public final class SodiumCompat {
 		if (!active) {
 			return;
 		}
+
 		active = false;
 		if (activeSections != null) {
 			activeSections.blockwatch$setRenderLists(savedLists);
@@ -125,6 +149,14 @@ public final class SodiumCompat {
 			activeRenderer.blockwatch$setUseEntityCulling(savedEntityCulling);
 			if (savedFog != null) {
 				activeRenderer.blockwatch$setLastFogParameters(savedFog);
+			}
+			if (savedCameraPos != null) {
+				activeRenderer.blockwatch$setLastCameraPos(savedCameraPos);
+			}
+			activeRenderer.blockwatch$setLastCameraPitch(savedCameraPitch);
+			activeRenderer.blockwatch$setLastCameraYaw(savedCameraYaw);
+			if (savedCullMatrix != null) {
+				activeRenderer.blockwatch$setCullMatrix(savedCullMatrix);
 			}
 		}
 		if (activeProjection != null) {
@@ -139,5 +171,7 @@ public final class SodiumCompat {
 		savedLists = null;
 		savedFog = null;
 		savedMatrices = null;
+		savedCameraPos = null;
+		savedCullMatrix = null;
 	}
 }

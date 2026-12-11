@@ -21,6 +21,19 @@ public abstract class LevelExtractorMixin {
 		}
 	}
 
+	/**
+	 * Particles aren't gathered for feeds. Particle mods (Immersive VFX, falling-leaf mods) keep per-frame data that
+	 * assumes one gathering per frame; doing it again for a camera made their particles flicker in the player's view.
+	 */
+	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "extract", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/ParticleEngine;extract(Lnet/minecraft/client/renderer/state/level/ParticlesRenderState;Lnet/minecraft/client/renderer/culling/Frustum;Lnet/minecraft/client/Camera;F)V"))
+	private void blockwatch$skipParticlesForFeeds(net.minecraft.client.particle.ParticleEngine engine, net.minecraft.client.renderer.state.level.ParticlesRenderState state,
+		net.minecraft.client.renderer.culling.Frustum frustum, net.minecraft.client.Camera camera, float partialTicks,
+		com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> original) {
+		if (!FeedRenderer.isRenderingFeed()) {
+			original.call(engine, state, frustum, camera, partialTicks);
+		}
+	}
+
 	/** Chunk load and unload notices are double-buffered; leave them for the player's next frame. */
 	@Redirect(method = "extract", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientChunkCache;flipUpdateTrackingSets()V"))
 	private void blockwatch$keepChunkLoadNotices(ClientChunkCache cache) {

@@ -166,7 +166,7 @@ public final class FeedRenderer {
 			cameraState.isFirstPerson = false;
 			cameraState.fogType = this.camera.getFluidInCamera();
 			cameraState.fogData = feed.fog.setupFog(this.camera, chunks, deltaTracker, 0.0F, level);
-			if (ModCompat.SODIUM && !SodiumCompat.begin(this.camera.getCullFrustum(), chunks, feed.fog, cameraState.projectionMatrix)) {
+			if (ModCompat.SODIUM && !SodiumCompat.begin(this.camera.getCullFrustum(), this.camera.getCullMatrix(), chunks, feed.fog, cameraState.projectionMatrix)) {
 				return false;
 			}
 			minecraft.levelExtractor.extract(deltaTracker, this.camera, partialTicks);

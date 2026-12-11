@@ -6,6 +6,11 @@ import net.minecraft.client.renderer.SectionOcclusionGraph;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.ChunkLoadingRenderState;
 import net.minecraft.world.phys.Vec3;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import net.minecraft.client.renderer.SkyRenderer;
+import net.minecraft.client.renderer.state.level.SkyRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,6 +26,46 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LevelRendererMixin {
 	@Shadow
 	private void scheduleTranslucentSectionResort(Vec3 cameraPos) {
+	}
+
+	/** Set once another mod's sky code fails inside a camera feed: from then on feeds skip the sky (plain sky colour). */
+	private static boolean blockwatch$feedSkyBroken;
+
+	/**
+	 * Some sky mods (Immersive VFX's sky fog, for one) assume the sky is drawn once a frame and throw when a camera
+	 * feed draws it again. In a feed, a sky that throws is dropped (the feed shows its plain sky colour instead) rather
+	 * than taking every feed down; the player's own sky is untouched.
+	 */
+	@WrapOperation(
+		method = "lambda$addSkyPass$0",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/renderer/SkyRenderer;render(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lnet/minecraft/client/renderer/state/level/SkyRenderState;)V"
+		)
+	)
+	private void blockwatch$guardFeedSky(SkyRenderer sky, GpuBufferSlice fog, SkyRenderState state, Operation<Void> original) {
+		if (!FeedRenderer.isRenderingFeed()) {
+			original.call(sky, fog, state);
+			return;
+		}
+		if (blockwatch$feedSkyBroken) {
+			return;
+		}
+		try {
+			original.call(sky, fog, state);
+		} catch (RuntimeException e) {
+			blockwatch$feedSkyBroken = true;
+			org.slf4j.LoggerFactory.getLogger("blockwatch").warn("Another mod's sky rendering failed inside a camera feed ({}); camera feeds will show a plain sky from now on", e.toString());
+		}
+	}
+
+	/** Feeds draw no particles (see LevelExtractorMixin): the player's particle list isn't drawn again from a camera. */
+	@WrapOperation(method = "submitFeatures", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/state/level/ParticlesRenderState;submit(Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V"))
+	private void blockwatch$skipParticlesInFeeds(net.minecraft.client.renderer.state.level.ParticlesRenderState particles, net.minecraft.client.renderer.SubmitNodeCollector collector,
+		CameraRenderState camera, Operation<Void> original) {
+		if (!FeedRenderer.isRenderingFeed()) {
+			original.call(particles, collector, camera);
+		}
 	}
 
 	@Inject(method = "repositionCamera", at = @At("HEAD"), cancellable = true)

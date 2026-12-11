@@ -38,6 +38,10 @@
 			"environment": "client"
 		},
 		{
+			"config": "blockwatch.compat.mixins.json",
+			"environment": "client"
+		},
+		{
 			"config": "blockwatch.iris.mixins.json",
 			"environment": "client"
 		}

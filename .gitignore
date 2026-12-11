@@ -47,11 +47,3 @@ run-client2/
 run-server/
 _to_delete/
 dist/
-
-# Kept on this PC only: working notes, page text, promo images, generator scripts
-docs/HANDOFF.md
-docs/DEVELOPMENT.md
-docs/modrinth-description.md
-docs/logo.png
-modrinth assets/
-tools/

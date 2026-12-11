@@ -54,6 +54,7 @@ public class AccessCardItem extends Item {
 		if (player.isSecondaryUseActive() && forThis) {
 			console.revokeCards();
 			stack.set(ModComponents.ACCESS_KEY, new AccessKey(here, console.keyVersion(), console.ownerName()));
+			console.addKeyedCards(stack.getCount());
 			player.sendOverlayMessage(Component.translatable("message.blockwatch.cards_revoked").withStyle(ChatFormatting.GOLD));
 			level.playSound(null, context.getClickedPos(), SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 0.7F, 1.4F);
 			return InteractionResult.SUCCESS;
@@ -63,6 +64,7 @@ public class AccessCardItem extends Item {
 			return InteractionResult.SUCCESS;
 		}
 		stack.set(ModComponents.ACCESS_KEY, new AccessKey(here, console.keyVersion(), console.ownerName()));
+		console.addKeyedCards(stack.getCount());
 		player.sendOverlayMessage(Component.translatable("message.blockwatch.card_keyed").withStyle(ChatFormatting.GREEN));
 		level.playSound(null, context.getClickedPos(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.6F, 1.6F);
 		return InteractionResult.SUCCESS;

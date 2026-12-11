@@ -4,6 +4,7 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"CameraAccessor",
+		"EntityRendererThermalMixin",
 		"FeatureRenderDispatcherAccessor",
 		"GameRendererAccessor",
 		"GameRendererMixin",
@@ -11,7 +12,8 @@
 		"LevelExtractorAccessor",
 		"LevelExtractorMixin",
 		"LevelRendererAccessor",
-		"LevelRendererMixin"
+		"LevelRendererMixin",
+		"MinecraftThermalMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

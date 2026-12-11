@@ -52,6 +52,7 @@ public final class FeedRenderer {
 	private static @Nullable RenderTarget activeTarget;
 	private static @Nullable BlockPos activeCamera;
 	private static @Nullable Feed activeFeed;
+	private static @Nullable FeedCamera activeFeedCamera;
 
 	private final FeedCamera camera = new FeedCamera();
 	private final CrossFrameResourcePool resourcePool = new CrossFrameResourcePool(3);
@@ -67,6 +68,11 @@ public final class FeedRenderer {
 
 	public static @Nullable RenderTarget activeTarget() {
 		return activeTarget;
+	}
+
+	/** The camera the current feed draws from, or null outside a feed. */
+	public static @Nullable FeedCamera activeFeedCamera() {
+		return activeFeedCamera;
 	}
 
 	public static boolean isRenderingFeed() {
@@ -152,6 +158,7 @@ public final class FeedRenderer {
 		activeCamera = source.getBlockPos();
 		activeFeed = feed;
 		activeTarget = surface.target;
+		activeFeedCamera = this.camera;
 		boolean shaderCopy = false;
 		try {
 			if (withShaders) {
@@ -169,8 +176,12 @@ public final class FeedRenderer {
 			if (ModCompat.SODIUM && !SodiumCompat.begin(this.camera.getCullFrustum(), this.camera.getCullMatrix(), chunks, feed.fog, cameraState.projectionMatrix)) {
 				return false;
 			}
+			// Thermal (not with shaders in feeds): warm bodies are extracted as glowing, then the thermal effect runs.
+			boolean thermal = !withShaders && Thermal.begin(source, lens);
+			// Mods that hide what the player can't see (Entity Culling) mustn't hide what the camera can.
+			com.blockwatch.client.compat.EntityCullingCompat.begin();
 			minecraft.levelExtractor.extract(deltaTracker, this.camera, partialTicks);
-			levelState.shouldShowEntityOutlines = false;
+			levelState.shouldShowEntityOutlines = thermal;
 			// The game blackens the lower sky when the player is below the horizon. Decide that from the camera
 			// instead, so the view past the camera's last drawn chunk shows haze rather than black.
 			levelState.skyRenderState.shouldRenderDarkDisc = lens.y < level.getLevelData().getHorizonHeight(level)
@@ -214,6 +225,8 @@ public final class FeedRenderer {
 			}
 			return true;
 		} finally {
+			Thermal.end();
+			com.blockwatch.client.compat.EntityCullingCompat.end();
 			if (ModCompat.SODIUM) {
 				SodiumCompat.end();
 			}
@@ -221,6 +234,7 @@ public final class FeedRenderer {
 				IrisShaderFeeds.end();
 			}
 			activeTarget = null;
+			activeFeedCamera = null;
 			activeCamera = null;
 			activeFeed = null;
 			levelRendererAccess.blockwatch$setSkyRenderer(playerSky);

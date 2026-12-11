@@ -24,10 +24,12 @@ import org.jspecify.annotations.Nullable;
  * and lists them; pick some (or none for all) and JAM to turn their feeds to static. Then it has to cool down.
  */
 public class JammerScreen extends Screen {
-	private static final int W = 300;
-	private static final int H = 214;
+	/** Laid out on this canvas, then drawn at {@link #scale()} (three-quarter size): a bigger window with smaller text. */
+	private static final int W = 480;
+	private static final int H = 344;
 	private static final int ROW = 12;
-	private static final int ROWS = 9;
+	private static final int ROWS = 17;
+	private static final float SCALE = 0.75F;
 	private static final long SCAN_MILLIS = 2800L;
 	private static final long SEND_MILLIS = 900L;
 
@@ -70,7 +72,7 @@ public class JammerScreen extends Screen {
 
 	private void say(String text, int color) {
 		this.log.add(new Line(text, color, Util.getMillis()));
-		while (this.log.size() > 3) {
+		while (this.log.size() > 5) {
 			this.log.remove(0);
 		}
 	}
@@ -177,17 +179,52 @@ public class JammerScreen extends Screen {
 
 	// ---- Drawing ----
 
+	/** Three-quarter size, smaller still if the window is too small for it. */
+	private float scale() {
+		return Math.min(SCALE, Math.min((this.width - 8) / (float) W, (this.height - 8) / (float) H));
+	}
+
+	/** Where the scaled canvas sits on screen. */
+	private float originX() {
+		return (this.width - W * this.scale()) / 2.0F;
+	}
+
+	private float originY() {
+		return (this.height - H * this.scale()) / 2.0F;
+	}
+
+	private double toCanvasX(double x) {
+		return (x - this.originX()) / this.scale();
+	}
+
+	private double toCanvasY(double y) {
+		return (y - this.originY()) / this.scale();
+	}
+
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		this.x0 = (this.width - W) / 2;
-		this.y0 = (this.height - H) / 2;
+	public void extractRenderState(GuiGraphicsExtractor graphics, int screenMouseX, int screenMouseY, float a) {
+		graphics.fill(0, 0, this.width, this.height, 0x90000000);
+		float scale = this.scale();
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(this.originX(), this.originY());
+		graphics.pose().scale(scale, scale);
+		try {
+			this.drawCanvas(graphics, (int) Math.floor(this.toCanvasX(screenMouseX)), (int) Math.floor(this.toCanvasY(screenMouseY)));
+		} finally {
+			graphics.pose().popMatrix();
+		}
+		super.extractRenderState(graphics, screenMouseX, screenMouseY, a);
+	}
+
+	private void drawCanvas(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+		this.x0 = 0;
+		this.y0 = 0;
 		int x1 = this.x0 + W;
 		int y1 = this.y0 + H;
 		long t = Util.getMillis() - this.opened;
 		float open = Anim.easeOut(Anim.phase(t, 0.0F, 220.0F));
 		int half = Math.round(H / 2.0F * open);
 		int cy = this.y0 + H / 2;
-		graphics.fill(0, 0, this.width, this.height, 0x90000000);
 		graphics.fill(this.x0, cy - half, x1, cy + half, BG);
 		this.box(graphics, this.x0, cy - half, x1, cy + half, EDGE);
 		if (open < 1.0F) {
@@ -270,7 +307,6 @@ public class JammerScreen extends Screen {
 			button.y0 = by;
 			bx += w + 5;
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, a);
 	}
 
 	private void drawIdle(GuiGraphicsExtractor graphics, int top, int bottom, long t) {
@@ -296,7 +332,7 @@ public class JammerScreen extends Screen {
 		java.util.Random random = new java.util.Random(Util.getMillis() / 80L);
 		for (int i = 0; i < ROWS - 1; i++) {
 			StringBuilder hex = new StringBuilder();
-			for (int j = 0; j < 10; j++) {
+			for (int j = 0; j < 16; j++) {
 				hex.append(String.format(Locale.ROOT, "%02X ", random.nextInt(256)));
 			}
 			graphics.text(this.font, hex.toString(), x0, top + 5 + i * ROW, FAINT, false);
@@ -343,13 +379,13 @@ public class JammerScreen extends Screen {
 			};
 			String box = entry.status() == SignalJammerBlockEntity.OPEN ? (picked ? "[x]" : "[ ]") : " - ";
 			String name = entry.name().isEmpty() ? String.format(Locale.ROOT, "CAM_%04X", (entry.pos().hashCode() & 0xFFFF)) : entry.name();
-			if (this.font.width(name) > 120) {
-				name = this.font.plainSubstrByWidth(name, 114) + "..";
+			if (this.font.width(name) > 250) {
+				name = this.font.plainSubstrByWidth(name, 244) + "..";
 			}
 			graphics.text(this.font, box, this.x0 + 12, y + 1, picked ? RED : color, false);
 			graphics.text(this.font, name, this.x0 + 32, y + 1, color, false);
 			String dist = entry.distance() + "m";
-			graphics.text(this.font, dist, this.x0 + 170 - this.font.width(dist), y + 1, DIM, false);
+			graphics.text(this.font, dist, this.x0 + 330 - this.font.width(dist), y + 1, DIM, false);
 			String tag = switch (entry.status()) {
 				case SignalJammerBlockEntity.ENCRYPTED -> "ENCRYPTED";
 				case SignalJammerBlockEntity.FRIENDLY -> "YOURS";
@@ -428,8 +464,8 @@ public class JammerScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		double x = event.x();
-		double y = event.y();
+		double x = this.toCanvasX(event.x());
+		double y = this.toCanvasY(event.y());
 		for (Button button : Button.values()) {
 			if (x >= button.x0 && x < button.x1 && y >= button.y0 && y < button.y0 + 12) {
 				if (this.enabled(button)) {

@@ -5,7 +5,8 @@ import net.minecraft.world.item.Item;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Upgrades a Camera Console can hold, at most two at a time. Each one applies to every camera linked to that console.
+ * Upgrades a Camera Console can hold, at most two at a time. Playback and Encryption cover every camera linked to the
+ * console; the others are switched on per camera (see {@link #perCamera()}).
  */
 public enum ConsoleModule {
 	/** Boxes round living things the cameras see; lets cameras lock on and follow them. */
@@ -31,6 +32,14 @@ public enum ConsoleModule {
 
 	public String id() {
 		return this.id;
+	}
+
+	/**
+	 * Switched on or off per camera on the console (and off when first plugged in). The others (Playback, Encryption)
+	 * always cover every camera linked to the console.
+	 */
+	public boolean perCamera() {
+		return this != PLAYBACK && this != ENCRYPTION;
 	}
 
 	public Item item() {

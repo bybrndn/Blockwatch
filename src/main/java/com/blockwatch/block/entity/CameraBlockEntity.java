@@ -264,7 +264,7 @@ public class CameraBlockEntity extends BlockEntity {
 		for (java.util.Map.Entry<ConsoleModule, java.util.Set<BlockPos>> entry : this.moduleSources.entrySet()) {
 			ConsoleModule module = entry.getKey();
 			changed |= entry.getValue().removeIf(pos -> level.isLoaded(pos)
-				&& !(level.getBlockEntity(pos) instanceof ConsoleBlockEntity console && console.hasModule(module) && console.hasCamera(this.getBlockPos())));
+				&& !(level.getBlockEntity(pos) instanceof ConsoleBlockEntity console && console.moduleOn(this.getBlockPos(), module)));
 		}
 		if (changed) {
 			this.syncModules();

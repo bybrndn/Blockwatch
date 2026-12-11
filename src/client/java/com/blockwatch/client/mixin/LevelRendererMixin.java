@@ -68,6 +68,16 @@ public abstract class LevelRendererMixin {
 		}
 	}
 
+	/** Thermal feeds run Blockwatch's thermal effect over the picture in place of the Glowing outline. */
+	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ShaderManager;getPostChain(Lnet/minecraft/resources/Identifier;Ljava/util/Set;)Lnet/minecraft/client/renderer/PostChain;"))
+	private net.minecraft.client.renderer.PostChain blockwatch$thermalPostEffect(net.minecraft.client.renderer.ShaderManager shaders, net.minecraft.resources.Identifier id,
+		java.util.Set<net.minecraft.resources.Identifier> targets, Operation<net.minecraft.client.renderer.PostChain> original) {
+		if (FeedRenderer.isRenderingFeed() && com.blockwatch.client.feed.Thermal.active()) {
+			return original.call(shaders, com.blockwatch.client.feed.Thermal.POST_EFFECT, targets);
+		}
+		return original.call(shaders, id, targets);
+	}
+
 	@Inject(method = "repositionCamera", at = @At("HEAD"), cancellable = true)
 	private void blockwatch$keepSectionGridOnPlayer(CameraRenderState camera, CallbackInfo ci) {
 		if (FeedRenderer.isRenderingFeed()) {

@@ -90,8 +90,8 @@ public class Blockwatch implements ModInitializer {
 				return;
 			}
 			if (player.level().getBlockEntity(payload.pos()) instanceof CameraBlockEntity camera) {
+				// The motion alarm is set from a Camera Console now (ConsoleMotionPayload); payload.motion() is ignored.
 				camera.updateSettings(payload.name(), payload.yaw(), payload.pitch(), payload.fov());
-				camera.setMotionMode(CameraBlockEntity.MotionMode.byIndex(payload.motion()));
 			}
 		});
 
@@ -146,6 +146,26 @@ public class Blockwatch implements ModInitializer {
 			if (canReach(player, payload.console())
 				&& player.level().getBlockEntity(payload.console()) instanceof ConsoleBlockEntity console && console.hasCamera(payload.camera()) && console.hasAccess(player)) {
 				console.setMuted(payload.camera(), payload.mute());
+			}
+		});
+
+		PayloadTypeRegistry.serverboundPlay().register(com.blockwatch.network.ConsoleMotionPayload.TYPE, com.blockwatch.network.ConsoleMotionPayload.STREAM_CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(com.blockwatch.network.ConsoleMotionPayload.TYPE, (payload, context) -> {
+			ServerPlayer player = context.player();
+			if (canReach(player, payload.console())
+				&& player.level().getBlockEntity(payload.console()) instanceof ConsoleBlockEntity console && console.hasCamera(payload.camera()) && console.hasAccess(player)
+				&& player.level().isLoaded(payload.camera()) && player.level().getBlockEntity(payload.camera()) instanceof CameraBlockEntity camera) {
+				camera.setMotionMode(CameraBlockEntity.MotionMode.byIndex(payload.mode()));
+			}
+		});
+
+		PayloadTypeRegistry.serverboundPlay().register(com.blockwatch.network.ConsoleModuleTogglePayload.TYPE, com.blockwatch.network.ConsoleModuleTogglePayload.STREAM_CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(com.blockwatch.network.ConsoleModuleTogglePayload.TYPE, (payload, context) -> {
+			ServerPlayer player = context.player();
+			com.blockwatch.block.entity.ConsoleModule module = com.blockwatch.block.entity.ConsoleModule.byId(payload.module());
+			if (module != null && canReach(player, payload.console())
+				&& player.level().getBlockEntity(payload.console()) instanceof ConsoleBlockEntity console && console.hasCamera(payload.camera()) && console.hasAccess(player)) {
+				console.setCameraModule(payload.camera(), module, payload.on());
 			}
 		});
 

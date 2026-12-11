@@ -268,9 +268,7 @@ public class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity, Sc
 		panel.mode = panel.picture != null ? Mode.LIVE : Mode.STANDBY;
 		if (panel.mode == Mode.LIVE && !FeedRenderer.isRenderingFeed()) {
 			panel.boxes = com.blockwatch.client.feed.Tracking.boxes(camera, FEED_ASPECT);
-			if (camera.hasModule(com.blockwatch.block.entity.ConsoleModule.THERMAL)) {
-				panel.heat = com.blockwatch.client.feed.Tracking.heat(camera, FEED_ASPECT);
-			}
+			// Thermal is drawn inside the feed itself (feed/Thermal), so screens need no overlay.
 		}
 	}
 

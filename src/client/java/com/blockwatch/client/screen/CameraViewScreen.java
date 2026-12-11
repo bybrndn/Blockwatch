@@ -269,7 +269,7 @@ public class CameraViewScreen extends Screen {
 		CameraBlockEntity source = this.cameraEntity();
 		long now = Util.getMillis();
 
-		this.drawThermal(graphics, source);
+		// 0.20: thermal is drawn inside the feed itself (feed/Thermal); the old overlay is no longer used.
 		this.drawTracking(graphics, source);
 
 		// Corner brackets pop in and stay.

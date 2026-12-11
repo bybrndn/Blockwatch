@@ -39,6 +39,8 @@ public class ConsoleBlockEntity extends BlockEntity {
 	private final @Nullable ConsoleModule[] slots = new ConsoleModule[ConsoleModule.MAX_PER_CONSOLE];
 	/** The installed modules, in slot order, without the empty ones. Rebuilt whenever a slot changes. */
 	private final List<ConsoleModule> modules = new ArrayList<>();
+	/** Per-camera modules switched on for each camera (see ConsoleModule.perCamera). Missing means all off. */
+	private final java.util.Map<BlockPos, java.util.EnumSet<ConsoleModule>> cameraModules = new java.util.HashMap<>();
 	/** Who put the Alert module in: they get its motion pings. */
 	private java.util.@Nullable UUID alertOwner;
 
@@ -49,6 +51,18 @@ public class ConsoleBlockEntity extends BlockEntity {
 	private String ownerName = "";
 	/** Cards carry this number; bumping it (revoking) makes every card handed out so far stop working. */
 	private int keyVersion;
+	/** Cards keyed at the current key version (a keyed stack counts each card). Back to 0 when cards are revoked. */
+	private int cardsKeyed;
+
+	public int cardsKeyed() {
+		return this.cardsKeyed;
+	}
+
+	/** Server: this many more cards were keyed to the console. */
+	public void addKeyedCards(int count) {
+		this.cardsKeyed += Math.max(0, count);
+		this.syncOwnership();
+	}
 
 	public java.util.@Nullable UUID owner() {
 		return this.owner;
@@ -78,6 +92,7 @@ public class ConsoleBlockEntity extends BlockEntity {
 	/** Server: every card keyed so far stops working. */
 	public void revokeCards() {
 		this.keyVersion++;
+		this.cardsKeyed = 0;
 		this.syncOwnership();
 	}
 
@@ -113,6 +128,35 @@ public class ConsoleBlockEntity extends BlockEntity {
 		return this.modules.contains(module);
 	}
 
+	/** Does this module cover this camera: installed, the camera is linked, and (for per-camera modules) switched on. */
+	public boolean moduleOn(BlockPos camera, ConsoleModule module) {
+		if (!this.modules.contains(module) || !this.cameras.contains(camera)) {
+			return false;
+		}
+		if (!module.perCamera()) {
+			return true;
+		}
+		java.util.EnumSet<ConsoleModule> on = this.cameraModules.get(camera);
+		return on != null && on.contains(module);
+	}
+
+	/** Server side: switches a per-camera module on or off for one camera. False if that isn't possible. */
+	public boolean setCameraModule(BlockPos camera, ConsoleModule module, boolean on) {
+		if (!module.perCamera() || !this.modules.contains(module) || !this.cameras.contains(camera)) {
+			return false;
+		}
+		java.util.EnumSet<ConsoleModule> set = this.cameraModules.computeIfAbsent(camera.immutable(), c -> java.util.EnumSet.noneOf(ConsoleModule.class));
+		boolean changed = on ? set.add(module) : set.remove(module);
+		if (set.isEmpty()) {
+			this.cameraModules.remove(camera);
+		}
+		if (changed) {
+			this.changed();
+			this.spreadModules();
+		}
+		return true;
+	}
+
 	public @Nullable ConsoleModule getSlot(int slot) {
 		return slot >= 0 && slot < this.slots.length ? this.slots[slot] : null;
 	}
@@ -141,7 +185,11 @@ public class ConsoleBlockEntity extends BlockEntity {
 		this.rebuildModules();
 		this.changed();
 		if (old != null && !this.modules.contains(old)) {
-			this.setModuleOnCameras(old, false);
+			// Taken out: its per-camera switches go, so it starts off for every camera if it goes back in.
+			for (java.util.EnumSet<ConsoleModule> on : this.cameraModules.values()) {
+				on.remove(old);
+			}
+			this.cameraModules.values().removeIf(java.util.EnumSet::isEmpty);
 		}
 		this.spreadModules();
 		return true;
@@ -198,8 +246,15 @@ public class ConsoleBlockEntity extends BlockEntity {
 			this.muted.clear();
 			this.changed();
 		}
-		for (ConsoleModule module : ConsoleModule.values()) {
-			this.setModuleOnCameras(module, this.modules.contains(module));
+		if (this.level == null || this.level.isClientSide()) {
+			return;
+		}
+		for (BlockPos camera : this.cameras) {
+			if (this.level.isLoaded(camera) && this.level.getBlockEntity(camera) instanceof CameraBlockEntity entity) {
+				for (ConsoleModule module : ConsoleModule.values()) {
+					entity.setModuleFrom(this.getBlockPos(), module, this.moduleOn(camera, module));
+				}
+			}
 		}
 	}
 
@@ -262,6 +317,7 @@ public class ConsoleBlockEntity extends BlockEntity {
 			this.setModuleOnCameras(module, false);
 		}
 		this.cameras.clear();
+		this.cameraModules.clear();
 		this.muted.clear();
 		this.changed();
 	}
@@ -314,11 +370,26 @@ public class ConsoleBlockEntity extends BlockEntity {
 		this.owner = input.read("owner", net.minecraft.core.UUIDUtil.CODEC).orElse(null);
 		this.ownerName = input.getStringOr("owner_name", "");
 		this.keyVersion = input.getIntOr("key_version", 0);
+		this.cardsKeyed = input.getIntOr("cards_keyed", 0);
 		this.cameras.clear();
 		for (int i = 0; i < MAX_CAMERAS; i++) {
 			@Nullable BlockPos camera = input.read("camera" + i, BlockPos.CODEC).orElse(null);
 			if (camera != null) {
 				this.cameras.add(camera);
+			}
+		}
+		// Per-camera switches (0.20). Older saves have none, so per-camera modules start off.
+		this.cameraModules.clear();
+		for (int i = 0; i < this.cameras.size(); i++) {
+			java.util.EnumSet<ConsoleModule> on = java.util.EnumSet.noneOf(ConsoleModule.class);
+			for (String id : input.getStringOr("camera_modules" + i, "").split(",")) {
+				ConsoleModule module = ConsoleModule.byId(id);
+				if (module != null && module.perCamera()) {
+					on.add(module);
+				}
+			}
+			if (!on.isEmpty()) {
+				this.cameraModules.put(this.cameras.get(i), on);
 			}
 		}
 	}
@@ -339,6 +410,7 @@ public class ConsoleBlockEntity extends BlockEntity {
 		}
 		output.putString("owner_name", this.ownerName);
 		output.putInt("key_version", this.keyVersion);
+		output.putInt("cards_keyed", this.cardsKeyed);
 		int m = 0;
 		for (BlockPos camera : this.muted) {
 			if (m < MAX_CAMERAS) {
@@ -348,6 +420,10 @@ public class ConsoleBlockEntity extends BlockEntity {
 		}
 		for (int i = 0; i < this.cameras.size(); i++) {
 			output.store("camera" + i, BlockPos.CODEC, this.cameras.get(i));
+			java.util.EnumSet<ConsoleModule> on = this.cameraModules.get(this.cameras.get(i));
+			if (on != null && !on.isEmpty()) {
+				output.putString("camera_modules" + i, on.stream().map(ConsoleModule::id).collect(java.util.stream.Collectors.joining(",")));
+			}
 		}
 	}
 

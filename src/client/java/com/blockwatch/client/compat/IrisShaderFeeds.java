@@ -169,6 +169,13 @@ public final class IrisShaderFeeds {
 		}
 	}
 
+	/** Frees the copies unless a feed is drawing with one right now (Iris is tearing down its own pipelines). */
+	public static void destroyCopiesIfIdle() {
+		if (!active && !copies.isEmpty()) {
+			destroyCopies();
+		}
+	}
+
 	/** Frees the copies, for example when leaving a world or when shaders turn off. */
 	public static void destroyCopies() {
 		for (Object copy : copies.values()) {

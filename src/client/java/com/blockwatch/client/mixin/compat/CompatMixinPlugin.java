@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
 	private static final Map<String, String> REQUIRED_MOD = Map.of(
 		"com.blockwatch.client.mixin.compat.RustlingLeavesFeedMixin", "rustling_leaves",
+		"com.blockwatch.client.mixin.compat.RustlingLeavesCameraMixin", "rustling_leaves",
 		"com.blockwatch.client.mixin.compat.ImmersiveVfxFeedMixin", "immersivevfx",
 		"com.blockwatch.client.mixin.compat.ImmersiveVfxHeldLightMixin", "immersivevfx",
 		"com.blockwatch.client.mixin.compat.SwingingLanternsFeedMixin", "swinginglanterns"

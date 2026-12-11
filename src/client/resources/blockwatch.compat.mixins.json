@@ -6,6 +6,7 @@
 	"client": [
 		"ImmersiveVfxFeedMixin",
 		"ImmersiveVfxHeldLightMixin",
+		"RustlingLeavesCameraMixin",
 		"RustlingLeavesFeedMixin",
 		"SwingingLanternsFeedMixin"
 	],

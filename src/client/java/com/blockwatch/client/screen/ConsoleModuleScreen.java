@@ -93,6 +93,147 @@ public class ConsoleModuleScreen extends AbstractContainerScreen<ConsoleModuleMe
 				this.drawSlotFrame(graphics, x0 + slot.x - 1, y0 + slot.y - 1, false, inv);
 			}
 		}
+		this.drawCameraPanel(graphics, mouseX, mouseY);
+	}
+
+	// ---- Per-camera switches: a panel to the right listing the console's cameras, one chip per per-camera module ----
+
+	private static final int ROW_H = 14;
+	private static final int CHIP_GAP = 3;
+
+	private com.blockwatch.block.entity.@Nullable ConsoleBlockEntity console() {
+		return this.minecraft != null && this.minecraft.level != null
+			&& this.minecraft.level.getBlockEntity(this.menu.console()) instanceof com.blockwatch.block.entity.ConsoleBlockEntity console ? console : null;
+	}
+
+	/** The installed modules that are switched per camera, in slot order. */
+	private java.util.List<ConsoleModule> switchable(com.blockwatch.block.entity.ConsoleBlockEntity console) {
+		java.util.List<ConsoleModule> out = new java.util.ArrayList<>();
+		for (ConsoleModule module : console.getModules()) {
+			if (module.perCamera()) {
+				out.add(module);
+			}
+		}
+		return out;
+	}
+
+	private String chipLabel(ConsoleModule module) {
+		return Component.translatable("screen.blockwatch.console.button.module." + module.id()).getString();
+	}
+
+	private int panelX() {
+		return this.leftPos + this.imageWidth + 8;
+	}
+
+	private int chipWidth(ConsoleModule module) {
+		return this.font.width(this.chipLabel(module)) + 8;
+	}
+
+	private int nameWidth() {
+		return 76;
+	}
+
+	/** {camera index, module index} under the mouse, or null. */
+	private int @Nullable [] chipAt(double mouseX, double mouseY) {
+		com.blockwatch.block.entity.ConsoleBlockEntity console = this.console();
+		if (console == null) {
+			return null;
+		}
+		java.util.List<ConsoleModule> modules = this.switchable(console);
+		java.util.List<BlockPos> cameras = console.getCameras();
+		int top = this.topPos + 30;
+		for (int c = 0; c < cameras.size(); c++) {
+			int y = top + c * ROW_H;
+			if (mouseY < y || mouseY >= y + ROW_H - 2) {
+				continue;
+			}
+			int x = this.panelX() + 8 + this.nameWidth();
+			for (int m = 0; m < modules.size(); m++) {
+				int w = this.chipWidth(modules.get(m));
+				if (mouseX >= x && mouseX < x + w) {
+					return new int[] {c, m};
+				}
+				x += w + CHIP_GAP;
+			}
+		}
+		return null;
+	}
+
+	private void drawCameraPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+		com.blockwatch.block.entity.ConsoleBlockEntity console = this.console();
+		if (console == null || console.getCameras().isEmpty()) {
+			return;
+		}
+		java.util.List<ConsoleModule> modules = this.switchable(console);
+		if (modules.isEmpty()) {
+			return;
+		}
+		java.util.List<BlockPos> cameras = console.getCameras();
+		float in = Anim.easeOut(this.in(300L, 300L));
+		if (!Anim.visible(in)) {
+			return;
+		}
+		int chips = 0;
+		for (ConsoleModule module : modules) {
+			chips += this.chipWidth(module) + CHIP_GAP;
+		}
+		int x0 = this.panelX();
+		int y0 = this.topPos;
+		int x1 = x0 + 16 + this.nameWidth() + chips;
+		int y1 = y0 + 36 + cameras.size() * ROW_H;
+		graphics.fill(x0, y0, x1, y1, Anim.alpha(0xF00A1116, in));
+		graphics.fill(x0, y0, x1, y0 + 1, Theme.accent());
+		graphics.fill(x0, y1 - 1, x1, y1, Anim.alpha(Theme.PANEL_EDGE, in));
+		graphics.fill(x0, y0, x0 + 1, y1, Anim.alpha(Theme.PANEL_EDGE, in));
+		graphics.fill(x1 - 1, y0, x1, y1, Anim.alpha(Theme.PANEL_EDGE, in));
+		graphics.text(this.font, Component.translatable("screen.blockwatch.modules.per_camera").getString(), x0 + 8, y0 + 12, Anim.alpha(Theme.TEXT, in), false);
+		int[] hovered = this.chipAt(mouseX, mouseY);
+		int top = y0 + 30;
+		for (int c = 0; c < cameras.size(); c++) {
+			int y = top + c * ROW_H;
+			BlockPos pos = cameras.get(c);
+			String name = (c + 1) + "  " + (this.minecraft.level.getBlockEntity(pos) instanceof com.blockwatch.block.entity.CameraBlockEntity camera && camera.hasCustomName()
+				? camera.getDisplayName() : Component.translatable("screen.blockwatch.unnamed_camera").getString());
+			graphics.text(this.font, this.font.plainSubstrByWidth(name, this.nameWidth() - 4), x0 + 8, y + 2, Anim.alpha(0xFF9AAAB6, in), false);
+			int x = x0 + 8 + this.nameWidth();
+			for (int m = 0; m < modules.size(); m++) {
+				ConsoleModule module = modules.get(m);
+				int w = this.chipWidth(module);
+				boolean on = console.moduleOn(pos, module);
+				boolean hover = hovered != null && hovered[0] == c && hovered[1] == m;
+				int color = on ? chipColor(module) : hover ? Theme.soft() : Theme.IDLE_EDGE;
+				graphics.fill(x, y, x + w, y + ROW_H - 2, Anim.alpha(on ? (chipColor(module) & 0x00FFFFFF) | 0x40000000 : 0xFF0D151B, in));
+				graphics.fill(x, y, x + w, y + 1, Anim.alpha(color, in));
+				graphics.fill(x, y + ROW_H - 3, x + w, y + ROW_H - 2, Anim.alpha(color, in));
+				graphics.fill(x, y, x + 1, y + ROW_H - 2, Anim.alpha(color, in));
+				graphics.fill(x + w - 1, y, x + w, y + ROW_H - 2, Anim.alpha(color, in));
+				graphics.text(this.font, this.chipLabel(module), x + 4, y + 2, Anim.alpha(on ? Theme.TEXT : 0xFF52616C, in), false);
+				x += w + CHIP_GAP;
+			}
+		}
+	}
+
+	private static int chipColor(ConsoleModule module) {
+		return switch (module) {
+			case THERMAL -> 0xFFFFA030;
+			case NIGHT_VISION -> 0xFF70FF70;
+			case ALERT -> Theme.ALARM;
+			default -> Theme.accent();
+		};
+	}
+
+	@Override
+	public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+		int[] chip = this.chipAt(event.x(), event.y());
+		com.blockwatch.block.entity.ConsoleBlockEntity console = this.console();
+		if (chip != null && console != null) {
+			ConsoleModule module = this.switchable(console).get(chip[1]);
+			BlockPos camera = console.getCameras().get(chip[0]);
+			net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(
+				new com.blockwatch.network.ConsoleModuleTogglePayload(this.menu.console(), camera, module.id(), !console.moduleOn(camera, module)));
+			return true;
+		}
+		return super.mouseClicked(event, doubleClick);
 	}
 
 	private void drawModuleRow(GuiGraphicsExtractor graphics, int index, int mouseX, int mouseY) {

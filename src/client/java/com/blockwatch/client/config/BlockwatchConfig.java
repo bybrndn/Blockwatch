@@ -42,6 +42,8 @@ public final class BlockwatchConfig {
 	public boolean animations = true;
 	/** Show camera coordinates in captions and the camera view. The heading is always shown. */
 	public boolean showCoordinates = true;
+	/** With Distant Horizons: draw its distant terrain in feeds, from the camera. Off: feeds show only loaded chunks. */
+	public boolean lodsInFeeds = true;
 	/** Test build: while an Iris shader pack is on, draw feeds through a low-resolution copy of it. */
 	public boolean shadersInFeeds = false;
 	/** With shaders in feeds: also run the pack's shadow pass per feed. Much slower; off means no shadows in feeds. */

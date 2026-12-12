@@ -91,10 +91,14 @@ public class FeedSettingsScreen extends Screen {
 		this.withHelp(CycleButton.onOffBuilder(config.trackingBoxes)
 			.create(left, top + 144, 150, 20, Component.translatable("screen.blockwatch.settings.tracking"), (button, value) -> config.trackingBoxes = value),
 			"screen.blockwatch.settings.tracking.help");
+		CycleButton<Boolean> lods = this.withHelp(CycleButton.onOffBuilder(config.lodsInFeeds)
+			.create(left, top + 168, 150, 20, Component.translatable("screen.blockwatch.settings.lods"), (button, value) -> config.lodsInFeeds = value),
+			"screen.blockwatch.settings.lods.help");
+		lods.active = com.blockwatch.client.compat.ModCompat.DISTANT_HORIZONS;
 		this.withHelp(Button.builder(Component.translatable("screen.blockwatch.settings.display"), button -> {
 				BlockwatchConfig.save();
 				this.minecraft.gui.setScreen(new DisplaySettingsScreen(this));
-			}).bounds(left, top + 168, 150, 20).build(),
+			}).bounds(right, top + 168, 150, 20).build(),
 			"screen.blockwatch.settings.display.help");
 
 		// A gameplay rule, so the server's: changeable here in singleplayer (or from the title screen), not on a server.
@@ -107,7 +111,7 @@ public class FeedSettingsScreen extends Screen {
 		explosions.active = this.minecraft.level == null || this.minecraft.hasSingleplayerServer();
 
 		this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> this.onClose())
-			.bounds(right, top + 168, 150, 20).build());
+			.bounds(this.width / 2 - 75, top + 192, 150, 20).build());
 		this.animator.widgetsRebuilt();
 	}
 
@@ -121,9 +125,9 @@ public class FeedSettingsScreen extends Screen {
 		int speed = (int) Math.round(FeedManager.get().budgetScale() * 100.0);
 		float hint = this.animator.progress(500L, 300L);
 		if (speed < 100) {
-			graphics.centeredText(this.font, Component.translatable("screen.blockwatch.settings.speed", speed).getString(), this.width / 2, top + 196, 0xFFFFC060);
+			graphics.centeredText(this.font, Component.translatable("screen.blockwatch.settings.speed", speed).getString(), this.width / 2, top + 220, 0xFFFFC060);
 		} else if (hint > 0.04F) {
-			graphics.centeredText(this.font, Component.translatable("screen.blockwatch.settings.hover_hint").getString(), this.width / 2, top + 196,
+			graphics.centeredText(this.font, Component.translatable("screen.blockwatch.settings.hover_hint").getString(), this.width / 2, top + 220,
 				com.blockwatch.client.anim.Anim.alpha(0xFFA0A0A0, hint));
 		}
 	}

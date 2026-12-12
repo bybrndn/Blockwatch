@@ -71,6 +71,10 @@ dependencies {
 	if (project.findProperty("test_with_sodium") == "true" || project.findProperty("test_with_iris") == "true") {
 		localRuntime "maven.modrinth:sodium:${project.sodium_version}"
 	}
+	// -Ptest_with_dh=true adds Distant Horizons (use with test_with_sodium for the usual setup).
+	if (project.findProperty("test_with_dh") == "true") {
+		localRuntime "maven.modrinth:distanthorizons:${project.dh_version}"
+	}
 	if (project.findProperty("test_with_iris") == "true") {
 		localRuntime "maven.modrinth:iris:${project.iris_version}"
 	}

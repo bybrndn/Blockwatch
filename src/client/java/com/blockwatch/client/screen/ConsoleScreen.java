@@ -1341,6 +1341,9 @@ public class ConsoleScreen extends CameraViewScreen {
 
 	private static final int ROW = 14;
 
+	/** What each camera's alarm last triggered on, so switching it off and on again keeps the choice (this session). */
+	private static final java.util.Map<BlockPos, CameraBlockEntity.MotionMode> LAST_TRIGGER = new java.util.HashMap<>();
+
 	private String tr(String key, Object... args) {
 		return Component.translatable(key, args).getString();
 	}
@@ -1422,27 +1425,42 @@ public class ConsoleScreen extends CameraViewScreen {
 		}
 		y += 6;
 
-		// Motion alarm: four choices in a 2x2 block, then warnings on or muted.
+		// Motion alarm: an ARMED/OFF switch; while armed, one bar picks what sets it off. Then screen warnings on/off.
 		out.add(new Text(x0, y, this.tr("screen.blockwatch.camera.motion").toUpperCase(java.util.Locale.ROOT), Theme.TEXT_DIM, w));
 		y += 12;
 		CameraBlockEntity.MotionMode current = camera.getMotionMode();
-		CameraBlockEntity.MotionMode[] modes = CameraBlockEntity.MotionMode.values();
-		int half = (w - GAP) / 2;
-		for (int i = 0; i < modes.length; i++) {
-			CameraBlockEntity.MotionMode mode = modes[i];
-			int cx = x0 + (i % 2) * (half + GAP);
-			int cy = y + (i / 2) * ROW;
-			boolean on = mode == current;
-			items.add(new Item("motion." + i, cx, cy, cx + half, cy + ROW - 2,
-				this.tr("screen.blockwatch.console.motion." + mode.name().toLowerCase(java.util.Locale.ROOT)), null, on,
-				mode == CameraBlockEntity.MotionMode.OFF ? Theme.soft() : Theme.ALARM,
-				() -> ClientPlayNetworking.send(new com.blockwatch.network.ConsoleMotionPayload(this.console, pos, mode.ordinal())),
-				this.tr("screen.blockwatch.camera.motion.help")));
+		boolean armed = current != CameraBlockEntity.MotionMode.OFF;
+		if (armed) {
+			LAST_TRIGGER.put(pos.immutable(), current);
 		}
-		y += ((modes.length + 1) / 2) * ROW;
+		CameraBlockEntity.MotionMode rearm = LAST_TRIGGER.getOrDefault(pos, CameraBlockEntity.MotionMode.PLAYERS);
+		items.add(new Item("motion.arm", x0, y, x1, y + ROW - 2,
+			this.tr(armed ? "screen.blockwatch.console.motion.armed" : "screen.blockwatch.console.motion.disarmed"),
+			armed ? this.tr("screen.blockwatch.on") : this.tr("screen.blockwatch.off"), armed, Theme.ALARM,
+			() -> ClientPlayNetworking.send(new com.blockwatch.network.ConsoleMotionPayload(this.console, pos,
+				(armed ? CameraBlockEntity.MotionMode.OFF : rearm).ordinal())),
+			this.tr(armed ? "screen.blockwatch.console.hint.motion_disarm" : "screen.blockwatch.console.hint.motion_arm")));
+		y += ROW;
+		if (armed) {
+			out.add(new Text(x0 + 2, y + 1, this.tr("screen.blockwatch.console.motion.triggers"), 0xFF6F8290, w));
+			y += 11;
+			CameraBlockEntity.MotionMode[] triggers = {CameraBlockEntity.MotionMode.PLAYERS, CameraBlockEntity.MotionMode.HOSTILE, CameraBlockEntity.MotionMode.ALL};
+			for (int i = 0; i < triggers.length; i++) {
+				CameraBlockEntity.MotionMode mode = triggers[i];
+				// One connected bar: segments touch, so it reads as a single "pick one" control.
+				int sx0 = x0 + w * i / triggers.length;
+				int sx1 = x0 + w * (i + 1) / triggers.length;
+				items.add(new Item("motion." + mode.name(), sx0, y, sx1, y + ROW - 2,
+					this.tr("screen.blockwatch.console.motion." + mode.name().toLowerCase(java.util.Locale.ROOT)), null, mode == current, Theme.ALARM,
+					mode == current ? null : () -> ClientPlayNetworking.send(new com.blockwatch.network.ConsoleMotionPayload(this.console, pos, mode.ordinal())),
+					this.tr("screen.blockwatch.console.hint.motion." + mode.name().toLowerCase(java.util.Locale.ROOT))));
+			}
+			y += ROW;
+		}
+		y += 3;
 		boolean muted = this.muted(pos);
 		items.add(new Item("alerts", x0, y, x1, y + ROW - 2, this.tr("screen.blockwatch.console.inspector.warnings"),
-			muted ? this.tr("screen.blockwatch.console.button.muted") : this.tr("screen.blockwatch.on"), muted, Theme.ALARM, this::toggleMute,
+			muted ? this.tr("screen.blockwatch.off") : this.tr("screen.blockwatch.on"), !muted, Theme.accent(), this::toggleMute,
 			this.tr("screen.blockwatch.console.hint.alerts", "M")));
 		y += ROW + 6;
 

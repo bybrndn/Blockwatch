@@ -14,6 +14,7 @@ import org.jspecify.annotations.Nullable;
 public final class ModCompat {
 	public static final boolean SODIUM = FabricLoader.getInstance().isModLoaded("sodium");
 	public static final boolean IRIS = FabricLoader.getInstance().isModLoaded("iris");
+	public static final boolean DISTANT_HORIZONS = FabricLoader.getInstance().isModLoaded("distanthorizons");
 
 	private static @Nullable MethodHandle irisGetInstance;
 	private static @Nullable MethodHandle irisShaderPackInUse;

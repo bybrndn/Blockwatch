@@ -4,6 +4,12 @@
 	"plugin": "com.blockwatch.client.mixin.compat.CompatMixinPlugin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"DistantHorizonsFeedMixin",
+		"DistantHorizonsRenderWrapperMixin",
+		"DistantHorizonsZoomMixin",
+		"DistantHorizonsTaaMixin",
+		"DistantHorizonsBlazeJitterMixin",
+		"DistantHorizonsGlJitterMixin",
 		"ImmersiveVfxFeedMixin",
 		"ImmersiveVfxHeldLightMixin",
 		"RustlingLeavesCameraMixin",

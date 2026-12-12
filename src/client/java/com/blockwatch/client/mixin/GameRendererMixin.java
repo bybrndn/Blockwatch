@@ -28,6 +28,14 @@ public abstract class GameRendererMixin {
 		}
 	}
 
+	/** While Distant Horizons draws its terrain for a feed, it reads the feed's camera instead of the player's. */
+	@Inject(method = "mainCamera", at = @At("HEAD"), cancellable = true)
+	private void blockwatch$cameraForDistantHorizons(CallbackInfoReturnable<net.minecraft.client.Camera> cir) {
+		if (com.blockwatch.client.compat.DistantHorizonsCompat.cameraSwapActive()) {
+			cir.setReturnValue(FeedRenderer.activeFeedCamera());
+		}
+	}
+
 	/** After the world is drawn for this frame and before the HUD, redraw any feeds that are due. */
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/fog/FogRenderer;endFrame()V"))
 	private void blockwatch$renderFeeds(CallbackInfo ci) {

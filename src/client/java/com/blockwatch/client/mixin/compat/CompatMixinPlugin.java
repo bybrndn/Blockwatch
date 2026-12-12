@@ -10,12 +10,18 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /** Applies each compatibility mixin only when the mod it patches is installed. */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
-	private static final Map<String, String> REQUIRED_MOD = Map.of(
-		"com.blockwatch.client.mixin.compat.RustlingLeavesFeedMixin", "rustling_leaves",
-		"com.blockwatch.client.mixin.compat.RustlingLeavesCameraMixin", "rustling_leaves",
-		"com.blockwatch.client.mixin.compat.ImmersiveVfxFeedMixin", "immersivevfx",
-		"com.blockwatch.client.mixin.compat.ImmersiveVfxHeldLightMixin", "immersivevfx",
-		"com.blockwatch.client.mixin.compat.SwingingLanternsFeedMixin", "swinginglanterns"
+	private static final Map<String, String> REQUIRED_MOD = Map.ofEntries(
+		Map.entry("com.blockwatch.client.mixin.compat.RustlingLeavesFeedMixin", "rustling_leaves"),
+		Map.entry("com.blockwatch.client.mixin.compat.RustlingLeavesCameraMixin", "rustling_leaves"),
+		Map.entry("com.blockwatch.client.mixin.compat.ImmersiveVfxFeedMixin", "immersivevfx"),
+		Map.entry("com.blockwatch.client.mixin.compat.ImmersiveVfxHeldLightMixin", "immersivevfx"),
+		Map.entry("com.blockwatch.client.mixin.compat.SwingingLanternsFeedMixin", "swinginglanterns"),
+		Map.entry("com.blockwatch.client.mixin.compat.DistantHorizonsFeedMixin", "distanthorizons"),
+		Map.entry("com.blockwatch.client.mixin.compat.DistantHorizonsRenderWrapperMixin", "distanthorizons"),
+		Map.entry("com.blockwatch.client.mixin.compat.DistantHorizonsZoomMixin", "distanthorizons"),
+		Map.entry("com.blockwatch.client.mixin.compat.DistantHorizonsTaaMixin", "distanthorizons"),
+		Map.entry("com.blockwatch.client.mixin.compat.DistantHorizonsBlazeJitterMixin", "distanthorizons"),
+		Map.entry("com.blockwatch.client.mixin.compat.DistantHorizonsGlJitterMixin", "distanthorizons")
 	);
 
 	@Override

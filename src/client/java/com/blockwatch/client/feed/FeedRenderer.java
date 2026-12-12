@@ -155,6 +155,7 @@ public final class FeedRenderer {
 		Feed surface = withShaders ? this.shaderSurface(feed.width, feed.height) : feed;
 		levelRendererAccess.blockwatch$setSkyRenderer(surface.sky);
 
+		com.blockwatch.client.compat.DistantHorizonsCompat.beginFeed(chunks, lens);
 		activeCamera = source.getBlockPos();
 		activeFeed = feed;
 		activeTarget = surface.target;
@@ -192,6 +193,8 @@ public final class FeedRenderer {
 			}
 
 			this.globals.update(feed.width, feed.height, options.glintStrength, levelState.gameTime, levelState.worldPartialTicks, 0, cameraState.pos, false);
+			// Distant Horizons draws its terrain with the camera's lens, not the player's.
+			com.blockwatch.client.compat.DistantHorizonsCompat.setFeedProjection(cameraState.projectionMatrix);
 			RenderSystem.setProjectionMatrix(feed.projection.getBuffer(cameraState.projectionMatrix), ProjectionType.PERSPECTIVE);
 			feed.fog.updateBuffer(cameraState.fogData);
 			GpuBufferSlice terrainFog = feed.fog.getBuffer(FogRenderer.FogMode.WORLD);
@@ -225,6 +228,7 @@ public final class FeedRenderer {
 			}
 			return true;
 		} finally {
+			com.blockwatch.client.compat.DistantHorizonsCompat.endFeed();
 			Thermal.end();
 			com.blockwatch.client.compat.EntityCullingCompat.end();
 			if (ModCompat.SODIUM) {

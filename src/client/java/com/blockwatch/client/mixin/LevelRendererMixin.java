@@ -28,6 +28,65 @@ public abstract class LevelRendererMixin {
 	private void scheduleTranslucentSectionResort(Vec3 cameraPos) {
 	}
 
+	/** Set once the cloud renderer fails inside a camera feed: from then on feeds draw no clouds. */
+	private static boolean blockwatch$feedCloudsBroken;
+
+	/**
+	 * The cloud renderer keeps a small ring of buffers and waits on a fence when it wraps. A feed prepares the clouds a
+	 * second (third, ...) time in one frame, which can wrap it and throw "Cannot wait on a fence for the current submit".
+	 * That used to take every feed down. Now a feed that hits it just drops its clouds; the player's own clouds are untouched.
+	 */
+	@WrapOperation(
+		method = "prepareTranslucents",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/renderer/CloudRenderer;prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V"
+		)
+	)
+	private void blockwatch$guardFeedCloudPrepare(net.minecraft.client.renderer.CloudRenderer clouds, int color, net.minecraft.client.CloudStatus status, float height, int range, Vec3 pos, long time, float partial, Operation<Void> original) {
+		if (!FeedRenderer.isRenderingFeed()) {
+			original.call(clouds, color, status, height, range, pos, time, partial);
+			return;
+		}
+		if (blockwatch$feedCloudsBroken) {
+			return;
+		}
+		try {
+			original.call(clouds, color, status, height, range, pos, time, partial);
+		} catch (RuntimeException e) {
+			blockwatch$feedCloudsBroken = true;
+			org.slf4j.LoggerFactory.getLogger("blockwatch").warn("Cloud rendering failed inside a camera feed ({}); camera feeds will draw no clouds from now on", e.toString());
+		}
+	}
+
+	@WrapOperation(
+		method = "executeClassicTransparency",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/renderer/CloudRenderer;render(Lnet/minecraft/client/CloudStatus;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"
+		)
+	)
+	private void blockwatch$guardFeedCloudsClassic(net.minecraft.client.renderer.CloudRenderer clouds, net.minecraft.client.CloudStatus status, com.mojang.renderpearl.api.commands.RenderPass pass, Operation<Void> original) {
+		if (FeedRenderer.isRenderingFeed() && blockwatch$feedCloudsBroken) {
+			return;
+		}
+		original.call(clouds, status, pass);
+	}
+
+	@WrapOperation(
+		method = "executeOit",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/renderer/CloudRenderer;renderOit(Lnet/minecraft/client/CloudStatus;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lnet/minecraft/client/renderer/oit/OitRenderPassProvider$Parameters;)V"
+		)
+	)
+	private void blockwatch$guardFeedCloudsOit(net.minecraft.client.renderer.CloudRenderer clouds, net.minecraft.client.CloudStatus status, net.minecraft.client.renderer.oit.OitStage stage, com.mojang.renderpearl.api.textures.GpuTextureView view, net.minecraft.client.renderer.oit.OitRenderPassProvider.Parameters parameters, Operation<Void> original) {
+		if (FeedRenderer.isRenderingFeed() && blockwatch$feedCloudsBroken) {
+			return;
+		}
+		original.call(clouds, status, stage, view, parameters);
+	}
+
 	/** Set once another mod's sky code fails inside a camera feed: from then on feeds skip the sky (plain sky colour). */
 	private static boolean blockwatch$feedSkyBroken;
 

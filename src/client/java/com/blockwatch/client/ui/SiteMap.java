@@ -5,7 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import com.blockwatch.Blockwatch;
+import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.Level;
@@ -21,7 +26,9 @@ import net.minecraft.world.level.material.MapColor;
 public final class SiteMap {
 	/** The most cells along the longer side; wider sites sample every few blocks. */
 	private static final int MAX_CELLS = 96;
-	private static final long REFRESH_MILLIS = 2500L;
+	private static final long REFRESH_MILLIS = 6000L;
+	/** Rows scanned per frame, so a rebuild never stalls one frame. */
+	private static final int ROWS_PER_FRAME = 6;
 	/** Brightness steps: few levels keep the draw calls few (neighbouring cells merge into runs). */
 	private static final int LEVELS = 16;
 	private static final int BACKDROP = 0xFF05090C;
@@ -36,6 +43,20 @@ public final class SiteMap {
 	private int cols;
 	private int rows;
 	private int[] shade = new int[0];
+	/** The rebuild in progress (scanned a few rows per frame), swapped in when finished. */
+	private int[] pending = new int[0];
+	private int[] pendingAbove = new int[0];
+	private int pendingRow = -1;
+	private int pendingCols;
+	private int pendingRows;
+	private int pendingMinX;
+	private int pendingMinZ;
+	private int pendingStep;
+	/** The picture the map is drawn from: one texture instead of thousands of rectangles. */
+	private DynamicTexture texture;
+	private final Identifier textureId = Blockwatch.id("site_map");
+	private int bakedAccent;
+	private boolean bakedDirty;
 	private String key = "";
 	private long builtAt;
 	/** Where each camera's square was drawn last, for clicks and hover. */
@@ -74,11 +95,33 @@ public final class SiteMap {
 		this.cols = (w + newStep - 1) / newStep;
 		this.rows = (h + newStep - 1) / newStep;
 		long now = Util.getMillis();
-		if (changed || now - this.builtAt > REFRESH_MILLIS) {
+		if (changed) {
 			this.key = newKey;
-			this.builtAt = now;
-			this.rebuild(level);
+			this.pendingRow = -1;
+			this.shade = new int[0];
+			this.startRebuild();
+		} else if (this.pendingRow < 0 && now - this.builtAt > REFRESH_MILLIS) {
+			this.startRebuild();
 		}
+		if (this.pendingRow >= 0) {
+			this.scanRows(level);
+		}
+	}
+
+	private void startRebuild() {
+		this.pendingCols = this.cols;
+		this.pendingRows = this.rows;
+		this.pendingMinX = this.minX;
+		this.pendingMinZ = this.minZ;
+		this.pendingStep = this.step;
+		if (this.pending.length != this.cols * this.rows) {
+			this.pending = new int[this.cols * this.rows];
+		}
+		if (this.pendingAbove.length != this.cols) {
+			this.pendingAbove = new int[this.cols];
+		}
+		java.util.Arrays.fill(this.pendingAbove, Integer.MIN_VALUE);
+		this.pendingRow = 0;
 	}
 
 	public int spanX() {
@@ -89,21 +132,18 @@ public final class SiteMap {
 		return this.spanZ;
 	}
 
-	private void rebuild(Level level) {
-		if (this.shade.length != this.cols * this.rows) {
-			this.shade = new int[this.cols * this.rows];
-		}
+	private void scanRows(Level level) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		int[] above = new int[this.cols];
-		java.util.Arrays.fill(above, Integer.MIN_VALUE);
-		for (int r = 0; r < this.rows; r++) {
-			for (int c = 0; c < this.cols; c++) {
-				int x = this.minX + c * this.step + this.step / 2;
-				int z = this.minZ + r * this.step + this.step / 2;
-				int index = r * this.cols + c;
+		int[] above = this.pendingAbove;
+		int end = Math.min(this.pendingRows, this.pendingRow + ROWS_PER_FRAME);
+		for (int r = this.pendingRow; r < end; r++) {
+			for (int c = 0; c < this.pendingCols; c++) {
+				int x = this.pendingMinX + c * this.pendingStep + this.pendingStep / 2;
+				int z = this.pendingMinZ + r * this.pendingStep + this.pendingStep / 2;
+				int index = r * this.pendingCols + c;
 				pos.set(x, 0, z);
 				if (!level.hasChunkAt(pos)) {
-					this.shade[index] = -1;
+					this.pending[index] = -1;
 					above[c] = Integer.MIN_VALUE;
 					continue;
 				}
@@ -125,9 +165,64 @@ public final class SiteMap {
 				}
 				above[c] = top;
 				v = Mth.clamp(0.25F + 0.75F * v, 0.0F, 1.0F);
-				this.shade[index] = Math.round(v * (LEVELS - 1));
+				this.pending[index] = Math.round(v * (LEVELS - 1));
 			}
 		}
+		this.pendingRow = end;
+		if (end >= this.pendingRows) {
+			// Finished: this scan becomes the picture (it may have been started for a since-changed area, so only
+			// take it if it still matches).
+			this.pendingRow = -1;
+			this.builtAt = Util.getMillis();
+			if (this.pendingMinX == this.minX && this.pendingMinZ == this.minZ && this.pendingCols == this.cols && this.pendingRows == this.rows && this.pendingStep == this.step) {
+				int[] done = this.pending;
+				this.pending = this.shade.length == done.length ? this.shade : new int[0];
+				this.shade = done;
+				this.bakedDirty = true;
+			}
+		}
+	}
+
+	/** Paints the brightness grid into the texture (one pixel per cell) when it or the theme colour changed. */
+	private void bake(int accent) {
+		if (this.cols == 0 || this.shade.length != this.cols * this.rows) {
+			return;
+		}
+		if (this.texture == null || this.texture.getPixels().getWidth() != this.cols || this.texture.getPixels().getHeight() != this.rows) {
+			this.closeTexture();
+			this.texture = new DynamicTexture(() -> "blockwatch site map", this.cols, this.rows, false);
+			Minecraft.getInstance().getTextureManager().register(this.textureId, this.texture);
+			this.bakedDirty = true;
+		}
+		if (!this.bakedDirty && accent == this.bakedAccent) {
+			return;
+		}
+		int[] lut = new int[LEVELS];
+		for (int i = 0; i < LEVELS; i++) {
+			lut[i] = Theme.mix(BASE, accent, 0.12F + 0.62F * i / (LEVELS - 1));
+		}
+		NativeImage image = this.texture.getPixels();
+		for (int r = 0; r < this.rows; r++) {
+			for (int c = 0; c < this.cols; c++) {
+				int v = this.shade[r * this.cols + c];
+				image.setPixel(c, r, v < 0 ? BACKDROP : 0xFF000000 | lut[v]);
+			}
+		}
+		this.texture.upload();
+		this.bakedAccent = accent;
+		this.bakedDirty = false;
+	}
+
+	private void closeTexture() {
+		if (this.texture != null) {
+			Minecraft.getInstance().getTextureManager().release(this.textureId);
+			this.texture = null;
+		}
+	}
+
+	/** Frees the texture; call when the console closes. */
+	public void close() {
+		this.closeTexture();
 	}
 
 	private static float luminance(int rgb) {
@@ -164,24 +259,13 @@ public final class SiteMap {
 		float cell = scale * this.step;
 		int shownRows = Math.round(this.rows * Anim.easeOut(Anim.phase(appear, 0.0F, 0.8F)));
 		int reveal = Math.min(my1, Math.round(oy + shownRows * cell));
-		for (int r = 0; r < shownRows; r++) {
-			int ry0 = Math.round(oy + r * cell);
-			int ry1 = Math.min(my1, Math.round(oy + (r + 1) * cell));
-			if (ry1 <= ry0) {
-				continue;
-			}
-			int c = 0;
-			while (c < this.cols) {
-				int v = this.shade[r * this.cols + c];
-				int next = c + 1;
-				while (next < this.cols && this.shade[r * this.cols + next] == v) {
-					next++;
-				}
-				if (v >= 0) {
-					int color = Theme.mix(BASE, accent, 0.12F + 0.62F * v / (LEVELS - 1));
-					graphics.fill(Math.round(ox + c * cell), ry0, Math.min(mx1, Math.round(ox + next * cell)), ry1, Anim.alpha(color, appear));
-				}
-				c = next;
+		this.bake(accent);
+		if (this.texture != null && shownRows > 0) {
+			// One textured quad for the whole map (revealed top-down while it scans in), instead of a rectangle per run.
+			float v1 = shownRows / (float) this.rows;
+			graphics.blit(this.textureId, mx0, my0, mx1, reveal, 0.0F, 1.0F, 0.0F, v1);
+			if (appear < 1.0F) {
+				graphics.fill(mx0, my0, mx1, reveal, Anim.alpha(BACKDROP, 1.0F - appear));
 			}
 		}
 		// Faint chunk lines, when they are far enough apart to read.

@@ -2061,6 +2061,7 @@ public class ConsoleScreen extends CameraViewScreen {
 
 	@Override
 	public void removed() {
+		this.siteMap.close();
 		this.sendAim(true);
 		super.removed();
 	}

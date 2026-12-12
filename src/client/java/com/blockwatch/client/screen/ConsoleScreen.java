@@ -6,6 +6,7 @@ import com.blockwatch.client.anim.Anim;
 import com.blockwatch.client.config.BlockwatchConfig;
 import com.blockwatch.client.feed.AimOverride;
 import com.blockwatch.client.feed.FeedManager;
+import com.blockwatch.client.ui.SiteMap;
 import com.blockwatch.client.ui.Theme;
 import com.blockwatch.network.ConsoleAimPayload;
 import com.blockwatch.network.ConsoleScanPayload;
@@ -345,12 +346,21 @@ public class ConsoleScreen extends CameraViewScreen {
 		double y = event.y();
 		if (this.overInspector(x, y)) {
 			for (Item item : this.inspectorItems()) {
-				if (item.action() != null && item.contains(x, y)) {
+				if (item.action() != null && this.itemVisible(item) && item.contains(x, y)) {
 					this.presses.put(item.id(), Util.getMillis());
 					item.action().run();
 					return true;
 				}
 			}
+			return true;
+		}
+		int marker = this.mapMarkerAt(x, y);
+		if (marker >= 0) {
+			this.presses.put("tab" + marker, Util.getMillis());
+			this.select(marker);
+			return true;
+		}
+		if (this.overMapPanel(x, y)) {
 			return true;
 		}
 		int tab = this.tabAt(x, y);
@@ -420,7 +430,12 @@ public class ConsoleScreen extends CameraViewScreen {
 
 	@Override
 	public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+		if (this.overMapPanel(x, y)) {
+			return true;
+		}
 		if (this.overInspector(x, y)) {
+			// The camera panel scrolls when it doesn't all fit (under the site map, or in a small window).
+			this.inspectorScroll = Mth.clamp(this.inspectorScroll - (int) Math.signum(scrollY) * 28, 0, this.inspectorMaxScroll);
 			return true;
 		}
 		if (Layout.current() == Layout.SPLIT && this.overSide(x, y)) {
@@ -499,6 +514,10 @@ public class ConsoleScreen extends CameraViewScreen {
 			this.cycleLayout();
 			return true;
 		}
+		if (key == InputConstants.KEY_G) {
+			this.toggleMap();
+			return true;
+		}
 		if (key == InputConstants.KEY_N) {
 			this.openModules();
 			return true;
@@ -520,6 +539,12 @@ public class ConsoleScreen extends CameraViewScreen {
 		this.sendAim(true);
 		ConsoleModuleScreen.returnTo = this.console;
 		ClientPlayNetworking.send(new com.blockwatch.network.OpenModulesPayload(this.console));
+	}
+
+	private void toggleMap() {
+		BlockwatchConfig config = BlockwatchConfig.get();
+		config.minimap = !config.minimap;
+		BlockwatchConfig.save();
 	}
 
 	private void cycleLayout() {
@@ -568,11 +593,23 @@ public class ConsoleScreen extends CameraViewScreen {
 		return Layout.current() != Layout.FULL || this.inspectorOpen;
 	}
 
-	private int[] inspectorRect() {
+	/** The whole right (or left) column: the site map on top, the camera panel under it. */
+	private int[] columnRect() {
 		int w = this.inspectorWidth();
 		int top = G;
 		int bottom = this.barTop() - G;
 		return this.inspectorOnLeft() ? new int[] {G, top, G + w, bottom} : new int[] {this.width - G - w, top, this.width - G, bottom};
+	}
+
+	private int[] inspectorRect() {
+		int[] column = this.columnRect();
+		if (Layout.current() != Layout.FULL) {
+			int[] map = this.mapPanelRect();
+			if (map != null) {
+				column[1] = map[3] + MAP_GAP;
+			}
+		}
+		return column;
 	}
 
 	private boolean overInspector(double x, double y) {
@@ -760,7 +797,7 @@ public class ConsoleScreen extends CameraViewScreen {
 	/** The controls on the right of the bar. Lock and replay only show when the camera has the module for them. */
 	private enum ConsoleButton {
 		/** The console's first and second module, when it's one that's switched per camera. */
-		MODULE_A, MODULE_B, SCAN, LOCK, REPLAY, ALERTS, MODULES, VIEW
+		MODULE_A, MODULE_B, SCAN, LOCK, REPLAY, ALERTS, MODULES, MAP, VIEW
 	}
 
 	/** The per-camera module a MODULE_A/B chip stands for, or null. */
@@ -793,6 +830,7 @@ public class ConsoleScreen extends CameraViewScreen {
 		CameraBlockEntity source = this.cameraEntity();
 		// Camera controls live in the inspector now; the bar keeps what's about the whole console.
 		buttons.add(ConsoleButton.MODULES);
+		buttons.add(ConsoleButton.MAP);
 		buttons.add(ConsoleButton.VIEW);
 		return buttons;
 	}
@@ -805,6 +843,7 @@ public class ConsoleScreen extends CameraViewScreen {
 			case ALERTS -> this.muted(this.camera);
 			case MODULE_A, MODULE_B -> this.moduleOn(button);
 			case VIEW, MODULES -> false;
+			case MAP -> BlockwatchConfig.get().minimap;
 		};
 	}
 
@@ -820,6 +859,7 @@ public class ConsoleScreen extends CameraViewScreen {
 			case REPLAY -> this.lit(button) ? "live" : "replay";
 			case ALERTS -> this.lit(button) ? "muted" : "alerts";
 			case MODULES -> "modules";
+			case MAP -> "map";
 			case VIEW -> "view." + Layout.current().name().toLowerCase(java.util.Locale.ROOT);
 		};
 		return Component.translatable("screen.blockwatch.console.button." + key).getString();
@@ -834,6 +874,7 @@ public class ConsoleScreen extends CameraViewScreen {
 			case REPLAY -> "R";
 			case ALERTS -> "M";
 			case MODULES -> "N";
+			case MAP -> "G";
 			case VIEW -> "V";
 		};
 	}
@@ -935,6 +976,7 @@ public class ConsoleScreen extends CameraViewScreen {
 		switch (button) {
 			case VIEW -> this.cycleLayout();
 			case MODULES -> this.openModules();
+			case MAP -> this.toggleMap();
 			case SCAN -> this.setScan(!this.scanning());
 			case LOCK -> this.setLockOn(!this.lockedOn());
 			case REPLAY -> this.toggleReplay();
@@ -1048,6 +1090,8 @@ public class ConsoleScreen extends CameraViewScreen {
 		this.stepAim();
 		this.listScroll = Mth.clamp(this.listScroll, 0, this.maxListScroll());
 		this.shownScroll = this.approach(this.shownScroll, this.listScroll, 14.0F);
+		this.inspectorScroll = Mth.clamp(this.inspectorScroll, 0, this.inspectorMaxScroll);
+		this.shownInspectorScroll = this.approach(this.shownInspectorScroll, this.inspectorScroll, 14.0F);
 		super.extractRenderState(graphics, mouseX, mouseY, a);
 	}
 
@@ -1132,6 +1176,7 @@ public class ConsoleScreen extends CameraViewScreen {
 			graphics.fill(cx, cy + 3, cx + 1, cy + 3 + arm, c);
 		}
 		this.drawTimeline(graphics);
+		this.drawMinimap(graphics);
 		this.drawInspector(graphics);
 		this.drawBar(graphics);
 	}
@@ -1364,13 +1409,26 @@ public class ConsoleScreen extends CameraViewScreen {
 		return items;
 	}
 
-	/** Lays the inspector out into cells and text lines; returns the y below the last line. */
+	/** Lays the inspector out into cells and text lines (scrolled); returns the y below the last line. */
 	private int layoutInspector(List<Item> items, @Nullable List<Text> texts) {
+		int y = this.layoutInspectorRaw(items, texts);
+		int[] r = this.inspectorRect();
+		this.inspectorMaxScroll = Math.max(0, y + Math.round(this.shownInspectorScroll) - (r[3] - 6));
+		return y;
+	}
+
+	/** A cell is only live when it's fully inside the panel (not scrolled partly out of view). */
+	private boolean itemVisible(Item item) {
+		int[] r = this.inspectorRect();
+		return item.y0() >= r[1] + 2 && item.y1() <= r[3] - 2;
+	}
+
+	private int layoutInspectorRaw(List<Item> items, @Nullable List<Text> texts) {
 		int[] r = this.inspectorRect();
 		int x0 = r[0] + 8;
 		int x1 = r[2] - 8;
 		int w = x1 - x0;
-		int y = r[1] + 8;
+		int y = r[1] + 8 - Math.round(this.shownInspectorScroll);
 		CameraBlockEntity camera = this.cameraEntity();
 		ConsoleBlockEntity console = this.consoleEntity();
 		List<Text> out = texts != null ? texts : new ArrayList<>();
@@ -1524,14 +1582,14 @@ public class ConsoleScreen extends CameraViewScreen {
 		this.layoutInspector(items, texts);
 		graphics.enableScissor(r[0], r[1], r[2], r[3]);
 		for (Text text : texts) {
-			if (text.y() + 9 > r[3]) {
+			if (text.y() + 9 > r[3] || text.y() < r[1] + 2) {
 				continue;
 			}
 			this.textFit(graphics, text.text(), text.x(), text.y(), text.room(), Anim.alpha(text.color(), p));
 		}
 		for (int i = 0; i < items.size(); i++) {
 			Item item = items.get(i);
-			if (item.y1() > r[3] - 2) {
+			if (item.y1() > r[3] - 2 || item.y0() < r[1] + 2) {
 				continue;
 			}
 			float pop = Math.min(p, Anim.easeOut(this.chrome(350L + i * 40L, 650L + i * 40L)));
@@ -1557,10 +1615,114 @@ public class ConsoleScreen extends CameraViewScreen {
 			}
 		}
 		graphics.disableScissor();
+		if (this.inspectorMaxScroll > 0) {
+			// A thin scrollbar down the panel's inner edge.
+			int track = r[3] - r[1] - 8;
+			int thumb = Math.max(10, track * track / (track + this.inspectorMaxScroll));
+			int thumbY = r[1] + 4 + Math.round((track - thumb) * (this.shownInspectorScroll / this.inspectorMaxScroll));
+			graphics.fill(r[2] - 3, r[1] + 4, r[2] - 2, r[1] + 4 + track, Anim.alpha(Theme.PANEL_EDGE, p));
+			graphics.fill(r[2] - 3, thumbY, r[2] - 2, thumbY + thumb, Anim.alpha(Theme.accent(), p));
+		}
 		graphics.pose().popMatrix();
 	}
 
 	private float inspectorShownValue;
+	private int inspectorScroll;
+	private float shownInspectorScroll;
+	private int inspectorMaxScroll;
+
+	// ---- Site map: a tinted top-down map of the cameras' area, in every layout ----
+
+	private static final int MAP_GAP = 6;
+	private static final int MAP_HEADER = 13;
+	private final SiteMap siteMap = new SiteMap();
+	private float mapShown;
+
+	/**
+	 * The map's panel {x0, y0, x1, y1}, or null when it's switched off or there's no room. SPLIT and GRID put it at the
+	 * top of the camera panel's column; FULL floats a smaller one over a bottom corner of the picture.
+	 */
+	private int[] mapPanelRect() {
+		BlockwatchConfig config = BlockwatchConfig.get();
+		if (!config.minimap || this.cameras().isEmpty()) {
+			return null;
+		}
+		int sizeStep = "SMALL".equals(config.minimapSize) ? 0 : "LARGE".equals(config.minimapSize) ? 2 : 1;
+		if (Layout.current() != Layout.FULL) {
+			int[] column = this.columnRect();
+			int w = column[2] - column[0];
+			// The map is a square, so the panel is as tall as it is wide (less for the smaller sizes), up to 45% of the column.
+			int side = Math.round((w - 10) * new float[] {0.6F, 0.8F, 1.0F}[sizeStep]);
+			int h = Math.min(side + MAP_HEADER + 5, Math.round((column[3] - column[1]) * 0.45F));
+			return h < 70 ? null : new int[] {column[0], column[1], column[2], column[1] + h};
+		}
+		int w = Mth.clamp(Math.round(this.width * new float[] {0.14F, 0.19F, 0.25F}[sizeStep]), 110, 300);
+		int h = w - 10 + MAP_HEADER + 5;
+		if (h > (this.barTop() - 4 * G) * 0.65F) {
+			return null;
+		}
+		boolean left = switch (config.minimapCorner) {
+			case "BOTTOM_LEFT" -> true;
+			case "BOTTOM_RIGHT" -> false;
+			default -> !this.inspectorOnLeft();
+		};
+		if (this.inspectorShown() && left == this.inspectorOnLeft()) {
+			// The camera panel is open on that side.
+			left = !left;
+		}
+		int bottom = this.barTop() - G - (this.replay ? 24 : 0);
+		int x0 = left ? G : this.width - G - w;
+		return new int[] {x0, bottom - h, x0 + w, bottom};
+	}
+
+	private boolean overMapPanel(double x, double y) {
+		int[] r = this.mapPanelRect();
+		return r != null && x >= r[0] && x < r[2] && y >= r[1] && y < r[3];
+	}
+
+	/** The camera whose square is under the point, or -1. */
+	private int mapMarkerAt(double x, double y) {
+		return this.overMapPanel(x, y) ? this.siteMap.markerAt(x, y) : -1;
+	}
+
+	private void drawMinimap(GuiGraphicsExtractor graphics) {
+		int[] r = this.mapPanelRect();
+		this.mapShown = this.approach(this.mapShown, r != null ? 1.0F : 0.0F, 12.0F);
+		List<BlockPos> cameras = this.cameras();
+		if (r == null || cameras.isEmpty() || this.minecraft.level == null) {
+			return;
+		}
+		boolean full = Layout.current() == Layout.FULL;
+		float p = Math.min(this.mapShown, Anim.easeOut(this.chrome(200L, 600L)));
+		if (!Anim.visible(p)) {
+			return;
+		}
+		BlockwatchConfig config = BlockwatchConfig.get();
+		this.siteMap.update(this.minecraft.level, cameras, config.minimapSpan);
+		int slide = full ? 0 : Math.round((1.0F - Anim.easeOut(p)) * 16.0F) * (this.inspectorOnLeft() ? -1 : 1);
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(slide, 0.0F);
+		graphics.fill(r[0], r[1], r[2], r[3], Anim.alpha(full ? 0xD00A1116 : 0xF00A1116, p));
+		graphics.fill(r[0], r[1], r[2], r[1] + 1, Anim.alpha(Theme.accent(), p));
+		graphics.fill(r[0], r[3] - 1, r[2], r[3], Anim.alpha(Theme.PANEL_EDGE, p));
+		graphics.fill(r[0], r[1], r[0] + 1, r[3], Anim.alpha(Theme.PANEL_EDGE, p));
+		graphics.fill(r[2] - 1, r[1], r[2], r[3], Anim.alpha(Theme.PANEL_EDGE, p));
+		String title = this.tr("screen.blockwatch.console.map.title");
+		graphics.text(this.font, title, r[0] + 6, r[1] + 4, Anim.alpha(Theme.TEXT_DIM, p), false);
+		String size = this.siteMap.spanX() + " x " + this.siteMap.spanZ();
+		if (this.font.width(title) + this.font.width(size) + 18 < r[2] - r[0]) {
+			graphics.text(this.font, size, r[2] - 6 - this.font.width(size), r[1] + 4, Anim.alpha(0xFF52616C, p), false);
+		}
+		int[] states = new int[cameras.size()];
+		for (int i = 0; i < states.length; i++) {
+			CameraBlockEntity camera = this.cameraAt(cameras.get(i));
+			states[i] = camera == null || camera.isJammed() ? 2 : this.alarmOn(camera, cameras.get(i)) ? 1 : 0;
+		}
+		// The map scans in a moment after its panel appears.
+		float scan = Anim.phase(p, 0.3F, 1.0F);
+		this.siteMap.draw(graphics, this.font, r[0] + 5, r[1] + MAP_HEADER, r[2] - 5, r[3] - 5, scan, this.selected, states, config.minimapLabels);
+		graphics.pose().popMatrix();
+	}
 
 	// ---- Status chips (replaced by the inspector in 0.20) ----
 
@@ -1797,7 +1959,7 @@ public class ConsoleScreen extends CameraViewScreen {
 	private String currentHint() {
 		if (this.overInspector(this.lastMouseX, this.lastMouseY)) {
 			for (Item item : this.inspectorItems()) {
-				if (item.hint() != null && item.contains(this.lastMouseX, this.lastMouseY)) {
+				if (item.hint() != null && this.itemVisible(item) && item.contains(this.lastMouseX, this.lastMouseY)) {
 					return item.hint();
 				}
 			}
@@ -1814,6 +1976,9 @@ public class ConsoleScreen extends CameraViewScreen {
 		int tab = this.tabAt(this.lastMouseX, this.lastMouseY);
 		if (tab < 0) {
 			tab = this.tileAt(this.lastMouseX, this.lastMouseY);
+		}
+		if (tab < 0) {
+			tab = this.mapMarkerAt(this.lastMouseX, this.lastMouseY);
 		}
 		if (tab >= 0 && tab < this.cameras().size()) {
 			CameraBlockEntity camera = this.cameraAt(this.cameras().get(tab));

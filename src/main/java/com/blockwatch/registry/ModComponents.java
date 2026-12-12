@@ -45,6 +45,19 @@ public final class ModComponents {
 			.networkSynchronized(com.blockwatch.item.AccessKey.STREAM_CODEC).build()
 	);
 
+	/** The Elytra Launcher an Elytra Tracker is bound to. */
+	public static final DataComponentType<GlobalPos> LINKED_LAUNCHER = Registry.register(
+		BuiltInRegistries.DATA_COMPONENT_TYPE,
+		Blockwatch.id("linked_launcher"),
+		DataComponentType.<GlobalPos>builder().persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC).build()
+	);
+	/** Game time until which an Elytra Tracker is burnt out after calling an elytra. */
+	public static final DataComponentType<Long> TRACKER_COOLDOWN = Registry.register(
+		BuiltInRegistries.DATA_COMPONENT_TYPE,
+		Blockwatch.id("tracker_cooldown"),
+		DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build()
+	);
+
 	private ModComponents() {
 	}
 

@@ -35,6 +35,10 @@ public final class ModBlocks {
 	public static final Block SIGNAL_JAMMER = register("signal_jammer", com.blockwatch.block.SignalJammerBlock::new,
 		BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(1.0F).noOcclusion()
 			.sound(net.minecraft.world.level.block.SoundType.METAL).lightLevel(state -> state.getValue(com.blockwatch.block.SignalJammerBlock.OPEN) ? 6 : 0));
+	/** Holds elytras and rockets; sends an elytra after a falling player who carries a bound Elytra Tracker. */
+	public static final Block ELYTRA_LAUNCHER = register("elytra_launcher", com.blockwatch.block.ElytraLauncherBlock::new,
+		BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(3.0F, 6.0F).noOcclusion()
+			.sound(net.minecraft.world.level.block.SoundType.METAL).lightLevel(state -> state.getValue(com.blockwatch.block.ElytraLauncherBlock.OPEN) ? 8 : 0));
 	/** The invisible solid part of a closed shutter, placed in open gaps. Not an item. */
 	public static final Block SHIELD_BARRIER = register("shield_barrier", com.blockwatch.block.ShieldBarrierBlock::new,
 		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noLootTable().noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE)

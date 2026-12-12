@@ -67,8 +67,29 @@ public class DisplaySettingsScreen extends Screen {
 		this.withHelp(CycleButton.onOffBuilder(config.animations)
 			.create(right, top + 48, 150, 20, Component.translatable("screen.blockwatch.settings.animations"), (b, v) -> config.animations = v),
 			"screen.blockwatch.settings.animations.help");
+		this.withHelp(CycleButton.onOffBuilder(config.minimap)
+			.create(left, top + 72, 150, 20, Component.translatable("screen.blockwatch.display.minimap"), (b, v) -> config.minimap = v),
+			"screen.blockwatch.display.minimap.help");
+		this.withHelp(CycleButton.<String>builder(
+				v -> Component.translatable("screen.blockwatch.display.minimap.size." + v.toLowerCase(Locale.ROOT)), config.minimapSize)
+			.withValues("SMALL", "MEDIUM", "LARGE")
+			.create(right, top + 72, 150, 20, Component.translatable("screen.blockwatch.display.minimap.size"), (b, v) -> config.minimapSize = v),
+			"screen.blockwatch.display.minimap.size.help");
+		this.withHelp(CycleButton.<Integer>builder(
+				v -> Component.translatable("screen.blockwatch.display.minimap.range.value", v, v), config.minimapSpan)
+			.withValues(30, 60, 90, 120)
+			.create(left, top + 96, 150, 20, Component.translatable("screen.blockwatch.display.minimap.range"), (b, v) -> config.minimapSpan = v),
+			"screen.blockwatch.display.minimap.range.help");
+		this.withHelp(CycleButton.onOffBuilder(config.minimapLabels)
+			.create(right, top + 96, 150, 20, Component.translatable("screen.blockwatch.display.minimap.labels"), (b, v) -> config.minimapLabels = v),
+			"screen.blockwatch.display.minimap.labels.help");
+		this.withHelp(CycleButton.<String>builder(
+				v -> Component.translatable("screen.blockwatch.display.minimap.corner." + v.toLowerCase(Locale.ROOT)), config.minimapCorner)
+			.withValues("AUTO", "BOTTOM_LEFT", "BOTTOM_RIGHT")
+			.create(left, top + 120, 150, 20, Component.translatable("screen.blockwatch.display.minimap.corner"), (b, v) -> config.minimapCorner = v),
+			"screen.blockwatch.display.minimap.corner.help");
 		this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> this.onClose())
-			.bounds(this.width / 2 - 100, top + 128, 200, 20).build());
+			.bounds(this.width / 2 - 100, top + 176, 200, 20).build());
 		this.animator.widgetsRebuilt();
 	}
 
@@ -83,7 +104,7 @@ public class DisplaySettingsScreen extends Screen {
 		if (Anim.visible(swatch)) {
 			int accent = Theme.accent();
 			int cx = this.width / 2;
-			int y = top + 84;
+			int y = top + 152;
 			int w = Math.round(120 * Anim.easeOut(swatch));
 			graphics.fill(cx - w / 2, y, cx + w / 2, y + 1, Anim.alpha(accent, swatch));
 			graphics.fill(cx - w / 2, y + 22, cx + w / 2, y + 23, Anim.alpha(accent, swatch * 0.5F));

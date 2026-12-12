@@ -17,6 +17,13 @@ public final class ModEntities {
 			.sized(1.0F, 0.25F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noSummon().fireImmune()
 			.build(BLAST_SHIELD_KEY));
 
+	private static final ResourceKey<EntityType<?>> ELYTRA_DRONE_KEY = ResourceKey.create(Registries.ENTITY_TYPE, Blockwatch.id("elytra_drone"));
+	/** The elytra flying out to a falling player. Moves every tick, so it syncs every tick, and is seen from far off. */
+	public static final EntityType<com.blockwatch.redeploy.ElytraDroneEntity> ELYTRA_DRONE = Registry.register(BuiltInRegistries.ENTITY_TYPE, ELYTRA_DRONE_KEY,
+		EntityType.Builder.<com.blockwatch.redeploy.ElytraDroneEntity>of(com.blockwatch.redeploy.ElytraDroneEntity::new, MobCategory.MISC)
+			.sized(2.0F, 0.6F).passengerAttachments(-0.6F).clientTrackingRange(24).updateInterval(1).noSummon().fireImmune()
+			.build(ELYTRA_DRONE_KEY));
+
 	private ModEntities() {
 	}
 

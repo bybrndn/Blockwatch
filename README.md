@@ -25,6 +25,7 @@ A touchscreen desk console for up to 8 cameras:
 - Switch between **split** (main view plus a strip of live thumbnails), **full-screen** and **grid** layouts.
 - Steer and zoom cameras live, or set them **scanning** back and forth.
 - With the Tracking Module, cameras **lock on** to whatever they see.
+- A **site map**: a tinted top-down map of the area around your cameras, with a square for each one. Click a square to switch to that camera. Press **G** to show or hide it.
 
 **Modules**: put two in a console. Tracking, Night Vision, Thermal and Alert are switched on per camera; Playback and Encryption cover every camera on the console.
 
@@ -47,6 +48,12 @@ A touchscreen desk console for up to 8 cameras:
   - The Sentinel is a staggered shutter that locks in panel by panel, with a different face design depending on how wide it is.
 - **Lockdown Panel**: one red button under a flip-up glass cover. Doors close first, then each window, one after another.
 - While a shutter is down, gaps become solid and the doors behind it lock.
+
+## Elytra redeployment
+
+- **Elytra Launcher**: a block you load with elytras and firework rockets. It needs open sky above it.
+- **Elytra Tracker**: carry it in your inventory and right-click a launcher to bind it. If your elytra breaks or you fall a long way, the launcher sends an elytra to you. It carries you, puts itself on and swoops you into a glide. The tracker is used up once the elytra reaches you.
+- A slow-fall assist eases the drop while the elytra is on its way, so you're kept alive even over the void.
 
 ## Breaking in
 
@@ -74,6 +81,8 @@ Every item has a recipe, and they all show in the recipe book.
 | Signal Jammer | Iron, glass pane, redstone, comparator, ender pearl |
 | Breach Cutter | Flint and steel, blaze rod, redstone, iron ingot |
 | Access Card | Paper, gold nugget, redstone |
+| Elytra Launcher | Iron ingots, firework rocket, pistons, dispenser |
+| Elytra Tracker | Ender eye, compass, redstone, iron ingot |
 
 ## Settings
 

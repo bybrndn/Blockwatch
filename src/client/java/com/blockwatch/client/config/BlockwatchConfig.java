@@ -62,6 +62,16 @@ public final class BlockwatchConfig {
 	public boolean scanlines = true;
 	/** Draw tracking boxes for cameras on a console with a Tracking Module. */
 	public boolean trackingBoxes = true;
+	/** Camera Console: show a tinted top-down site map with a square for each camera. */
+	public boolean minimap = true;
+	/** Site map size: SMALL, MEDIUM or LARGE. */
+	public String minimapSize = "MEDIUM";
+	/** The site map shows a square this many blocks across (30, 60, 90 or 120), centred on the middle of the cameras. */
+	public int minimapSpan = 60;
+	/** Number each camera's square on the site map. */
+	public boolean minimapLabels = true;
+	/** Where the site map sits in the Full layout: AUTO (opposite the camera panel), BOTTOM_LEFT or BOTTOM_RIGHT. */
+	public String minimapCorner = "AUTO";
 
 
 	public static BlockwatchConfig get() {
@@ -89,6 +99,19 @@ public final class BlockwatchConfig {
 			this.consoleLayout = "SPLIT";
 		}
 		this.accent = com.blockwatch.client.ui.Theme.Accent.byName(this.accent).name();
+		if (this.minimapSize == null || !java.util.Set.of("SMALL", "MEDIUM", "LARGE").contains(this.minimapSize)) {
+			this.minimapSize = "MEDIUM";
+		}
+		if (this.minimapCorner == null || !java.util.Set.of("AUTO", "BOTTOM_LEFT", "BOTTOM_RIGHT").contains(this.minimapCorner)) {
+			this.minimapCorner = "AUTO";
+		}
+		int bestSpan = 60;
+		for (int p : new int[] {30, 60, 90, 120}) {
+			if (Math.abs(p - this.minimapSpan) < Math.abs(bestSpan - this.minimapSpan)) {
+				bestSpan = p;
+			}
+		}
+		this.minimapSpan = bestSpan;
 	}
 
 	public static void load() {

@@ -28,6 +28,10 @@ public final class ModBlockEntities {
 		BuiltInRegistries.BLOCK_ENTITY_TYPE, Blockwatch.id("lockdown_panel"), new BlockEntityType<>(com.blockwatch.block.entity.LockdownPanelBlockEntity::new, Set.of(ModBlocks.LOCKDOWN_PANEL))
 	);
 
+	public static final BlockEntityType<com.blockwatch.block.entity.ElytraLauncherBlockEntity> ELYTRA_LAUNCHER = Registry.register(
+		BuiltInRegistries.BLOCK_ENTITY_TYPE, Blockwatch.id("elytra_launcher"), new BlockEntityType<>(com.blockwatch.block.entity.ElytraLauncherBlockEntity::new, Set.of(ModBlocks.ELYTRA_LAUNCHER))
+	);
+
 	private ModBlockEntities() {
 	}
 

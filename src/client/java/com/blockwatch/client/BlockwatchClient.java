@@ -41,6 +41,7 @@ public class BlockwatchClient implements ClientModInitializer {
 		BlockEntityRendererRegistry.register(ModBlockEntities.CONSOLE, context -> new com.blockwatch.client.render.ConsoleRenderer());
 		net.minecraft.client.gui.screens.MenuScreens.register(com.blockwatch.registry.ModMenus.CONSOLE_MODULES, com.blockwatch.client.screen.ConsoleModuleScreen::new);
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.blockwatch.registry.ModEntities.BLAST_SHIELD, com.blockwatch.client.render.BlastShieldRenderer::new);
+		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.blockwatch.registry.ModEntities.ELYTRA_DRONE, com.blockwatch.client.render.ElytraDroneRenderer::new);
 		BlockEntityRendererRegistry.register(ModBlockEntities.SIGNAL_JAMMER, context -> new com.blockwatch.client.render.JammerRenderer());
 		BlockEntityRendererRegistry.register(ModBlockEntities.LOCKDOWN_PANEL, context -> new com.blockwatch.client.render.LockdownPanelRenderer());
 

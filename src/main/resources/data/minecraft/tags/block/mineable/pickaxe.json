@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "blockwatch:lockdown_panel"
+    "blockwatch:lockdown_panel",
+    "blockwatch:elytra_launcher"
   ]
 }

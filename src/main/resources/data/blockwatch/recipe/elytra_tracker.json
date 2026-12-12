@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "minecraft:ender_eye",
+    "C": "minecraft:compass",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " E ",
+    "RCR",
+    " I "
+  ],
+  "result": {
+    "id": "blockwatch:elytra_tracker"
+  }
+}

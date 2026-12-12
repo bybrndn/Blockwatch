@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "open=false": { "model": "blockwatch:block/elytra_launcher" },
+    "open=true": { "model": "blockwatch:block/elytra_launcher_open" }
+  }
+}

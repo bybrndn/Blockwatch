@@ -42,6 +42,9 @@ public final class ModItems {
 	public static final Item SIGNAL_JAMMER = registerBlockItem("signal_jammer", ModBlocks.SIGNAL_JAMMER);
 	public static final Item BREACH_CUTTER = register("breach_cutter", com.blockwatch.item.BreachCutterItem::new, new Item.Properties().durability(400));
 	public static final Item ACCESS_CARD = register("access_card", com.blockwatch.item.AccessCardItem::new, new Item.Properties().stacksTo(1));
+	public static final Item ELYTRA_LAUNCHER = registerBlockItem("elytra_launcher", ModBlocks.ELYTRA_LAUNCHER);
+	/** Carry it: if you fall near a launcher it's bound to, it burns out and calls that launcher's elytra. */
+	public static final Item ELYTRA_TRACKER = register("elytra_tracker", com.blockwatch.item.ElytraTrackerItem::new, new Item.Properties().stacksTo(1));
 	public static final Item CAMERA_LINKER = register("camera_linker", CameraLinkerItem::new, new Item.Properties().stacksTo(1));
 
 	private ModItems() {

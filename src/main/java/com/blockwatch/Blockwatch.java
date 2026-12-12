@@ -56,6 +56,7 @@ public class Blockwatch implements ModInitializer {
 		com.blockwatch.registry.ModEntities.init();
 		com.blockwatch.registry.ModMenus.init();
 		com.blockwatch.shield.ShieldProtection.init();
+		com.blockwatch.redeploy.ElytraRedeploy.init();
 		BlockwatchServerConfig.load();
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("blockwatch"), FabricCreativeModeTab.builder()
@@ -80,6 +81,8 @@ public class Blockwatch implements ModInitializer {
 				output.accept(ModItems.BREACH_CUTTER);
 				output.accept(ModItems.ACCESS_CARD);
 				output.accept(ModItems.SIGNAL_JAMMER);
+				output.accept(ModItems.ELYTRA_TRACKER);
+				output.accept(ModItems.ELYTRA_LAUNCHER);
 			})
 			.build());
 
